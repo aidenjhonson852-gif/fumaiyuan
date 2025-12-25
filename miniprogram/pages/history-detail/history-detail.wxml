@@ -1,0 +1,135 @@
+<!-- 历史记录详情页面 -->
+<view class="detail-page">
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="iconfont">◀</text>
+    </view>
+    <view class="nav-title">记录详情</view>
+    <view class="nav-right">
+      <text class="iconfont" bindtap="deleteRecord">🗑️</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <!-- 详情内容 -->
+  <scroll-view wx:elif="{{historyItem}}" class="content" scroll-y>
+    <!-- 类型标识 -->
+    <view class="type-badge {{historyItem.is_draft ? 'draft' : 'report'}}">
+      {{historyItem.is_draft ? '草稿' : '正式报告'}}
+    </view>
+
+    <!-- 患者信息 -->
+    <view class="info-section">
+      <view class="section-title">
+        <text class="iconfont">👤</text>
+        <text>患者信息</text>
+      </view>
+      <view class="info-card">
+        <view class="info-row">
+          <text class="label">姓名</text>
+          <text class="value">{{historyItem.patient_name}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">性别</text>
+          <text class="value">{{historyItem.gender}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">出生日期</text>
+          <text class="value">{{historyItem.birth_date}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">评估日期</text>
+          <text class="value">{{historyItem.assessment_date}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 病情信息 -->
+    <view class="info-section">
+      <view class="section-title">
+        <text class="iconfont">🏥</text>
+        <text>病情信息</text>
+      </view>
+      <view class="info-card">
+        <view class="info-row">
+          <text class="label">卒中类型</text>
+          <text class="value">{{historyItem.stroke_type}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">瘫痪范围</text>
+          <text class="value">{{historyItem.paralysis_range}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">意识状态</text>
+          <text class="value">{{historyItem.consciousness_state}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 定价结果 -->
+    <view class="info-section">
+      <view class="section-title">
+        <text class="iconfont">💰</text>
+        <text>定价结果</text>
+      </view>
+      <view class="price-card">
+        <view class="price-label">最终服务价格</view>
+        <view class="price-value">¥{{historyItem.final_price}}</view>
+      </view>
+      <view class="info-card">
+        <view class="info-row">
+          <text class="label">基础价格</text>
+          <text class="value">¥{{historyItem.base_price}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">MRS分级</text>
+          <text class="value">{{historyItem.mrs_grade}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">年龄系数</text>
+          <text class="value">{{historyItem.age_coefficient}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">卒中系数</text>
+          <text class="value">{{historyItem.stroke_coefficient}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">功能系数</text>
+          <text class="value">{{historyItem.function_coefficient}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 保存信息 -->
+    <view class="info-section">
+      <view class="section-title">
+        <text class="iconfont">📝</text>
+        <text>保存信息</text>
+      </view>
+      <view class="info-card">
+        <view class="info-row">
+          <text class="label">保存时间</text>
+          <text class="value">{{historyItem.savedAt}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">记录ID</text>
+          <text class="value small">{{historyItem.id}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar" wx:if="{{historyItem && !loading}}">
+    <button class="action-btn secondary" bindtap="copyContent">
+      <text class="iconfont">📋</text>
+      <text>复制内容</text>
+    </button>
+  </view>
+</view>

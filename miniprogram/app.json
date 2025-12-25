@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/patient-info/patient-info",
+    "pages/neural-assessment/neural-assessment",
+    "pages/physical-assessment/physical-assessment",
+    "pages/functional-assessment/functional-assessment",
+    "pages/pricing-result/pricing-result",
+    "pages/report/report",
+    "pages/local-history/local-history",
+    "pages/history-detail/history-detail",
+    "pages/test-pricing/test-pricing",
+    "pages/quick-test/quick-test",
+    "pages/test-cloud-function/test-cloud-function",
+    "pages/batch-test/batch-test"
+  ],
+  "window": {
+    "navigationBarTitleText": "脑卒中康复评估",
+    "navigationBarBackgroundColor": "#2563eb",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f8fafc"
+  },
+
+  "networkTimeout": {
+    "request": 10000,
+    "downloadFile": 10000
+  },
+  "debug": true
+}

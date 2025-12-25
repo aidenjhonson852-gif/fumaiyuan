@@ -1,0 +1,223 @@
+/* pages/batch-test/batch-test.wxss */
+.container {
+  padding: 30rpx;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  font-size: 24rpx;
+  color: #666;
+  display: block;
+}
+
+.control-panel {
+  background-color: white;
+  border-radius: 10rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.start-btn {
+  background-color: #07c160;
+  color: white;
+  border: none;
+  border-radius: 10rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  width: 100%;
+}
+
+.start-btn:active {
+  background-color: #06a050;
+}
+
+.start-btn[disabled] {
+  background-color: #ccc;
+  color: #999;
+}
+
+.progress-area {
+  margin-top: 20rpx;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.progress-bar {
+  width: 100%;
+}
+
+.results-section {
+  background-color: white;
+  border-radius: 10rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.export-btn {
+  background-color: #1989fa;
+  color: white;
+  border: none;
+  border-radius: 5rpx;
+  padding: 10rpx 20rpx;
+  font-size: 22rpx;
+}
+
+.summary {
+  background-color: #f8f8f8;
+  border-radius: 5rpx;
+  padding: 15rpx;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.summary-text {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.results-list {
+  max-height: 600rpx;
+}
+
+.result-item {
+  border: 1rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  margin-bottom: 15rpx;
+  background-color: #fafafa;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.test-id {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 5rpx;
+  padding: 5rpx 10rpx;
+  border-radius: 15rpx;
+  font-size: 20rpx;
+  font-weight: bold;
+}
+
+.status-badge.success {
+  background-color: #e8f5e8;
+  color: #07c160;
+}
+
+.status-badge.failed {
+  background-color: #fde8e8;
+  color: #f56c6c;
+}
+
+.status-badge.error {
+  background-color: #fef7e8;
+  color: #e6a23c;
+}
+
+.test-desc {
+  font-size: 22rpx;
+  color: #666;
+  margin-bottom: 15rpx;
+  display: block;
+}
+
+.result-details {
+  background-color: white;
+  border-radius: 5rpx;
+  padding: 15rpx;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.detail-row:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  font-size: 20rpx;
+  color: #999;
+  min-width: 80rpx;
+}
+
+.value {
+  font-size: 20rpx;
+  font-family: monospace;
+}
+
+.value.match {
+  color: #07c160;
+}
+
+.value.mismatch {
+  color: #f56c6c;
+}
+
+.instructions {
+  background-color: white;
+  border-radius: 10rpx;
+  padding: 30rpx;
+}
+
+.instruction-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15rpx;
+  display: block;
+}
+
+.instruction-item {
+  font-size: 22rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+  display: block;
+}

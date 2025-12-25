@@ -1,0 +1,84 @@
+<!-- pages/physical-assessment/physical-assessment.wxml -->
+<view class="container">
+  <view class="header">
+    <text class="title">身体基础评估</text>
+    <text class="subtitle">身体基础与支持评估</text>
+  </view>
+  
+  <form bindsubmit="submitForm">
+    <!-- 1. 基础病控制 -->
+    <view class="form-item">
+      <text class="form-label">1. 基础病控制</text>
+      <picker 
+        mode="selector" 
+        range="{{basicDiseaseOptions}}"
+        value="{{basicDiseaseIndex}}"
+        bindchange="onBasicDiseaseChange"
+      >
+        <view class="picker {{basicDiseaseText.includes('请选择') ? 'placeholder' : ''}}">
+          {{basicDiseaseText}}
+        </view>
+      </picker>
+    </view>
+    
+    <!-- 2. 营养与代谢 -->
+    <view class="form-item">
+      <text class="form-label">2. 营养与代谢</text>
+      <picker 
+        mode="selector" 
+        range="{{nutritionOptions}}"
+        value="{{nutritionIndex}}"
+        bindchange="onNutritionChange"
+      >
+        <view class="picker {{nutritionText.includes('请选择') ? 'placeholder' : ''}}">
+          {{nutritionText}}
+        </view>
+      </picker>
+    </view>
+    
+    <!-- 3. 情绪与动机 -->
+    <view class="form-item">
+      <text class="form-label">3. 情绪与动机</text>
+      <picker 
+        mode="selector" 
+        range="{{emotionOptions}}"
+        value="{{emotionIndex}}"
+        bindchange="onEmotionChange"
+      >
+        <view class="picker {{emotionText.includes('请选择') ? 'placeholder' : ''}}">
+          {{emotionText}}
+        </view>
+      </picker>
+    </view>
+    
+    <!-- 4. 生命体征稳定性 -->
+    <view class="form-item">
+      <text class="form-label">4. 生命体征稳定性</text>
+      <picker 
+        mode="selector" 
+        range="{{vitalSignsOptions}}"
+        value="{{vitalSignsIndex}}"
+        bindchange="onVitalSignsChange"
+      >
+        <view class="picker {{vitalSignsText.includes('请选择') ? 'placeholder' : ''}}">
+          {{vitalSignsText}}
+        </view>
+      </picker>
+    </view>
+    
+
+    
+    <!-- 提交按钮 -->
+    <view class="form-actions">
+      <button 
+        type="primary"
+        class="submit-button primary-button" 
+        form-type="submit"
+        hover-class="none"
+        bindtap="submitForm"
+      >
+        <text class="btn-text">下一步：功能状态评估</text>
+      </button>
+    </view>
+  </form>
+</view>

@@ -1,0 +1,149 @@
+<!-- pages/assessment/function-minimal/index.wxml -->
+<!-- 简化功能评估页面 - 针对昏迷/植物状态患者 -->
+
+<view class="container">
+  <!-- 页面头部 -->
+  <view class="header">
+    <view class="header-title">功能状态评估</view>
+    <view class="header-subtitle">{{consciousness}} - {{assessmentItems.length}}项核心功能</view>
+  </view>
+
+  <!-- 进度指示器 -->
+  <view class="progress-container">
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{(currentIndex + 1) / assessmentItems.length * 100}}%"></view>
+    </view>
+    <view class="progress-text">{{currentIndex + 1}} / {{assessmentItems.length}}</view>
+  </view>
+
+  <!-- 评估项目导航 -->
+  <view class="nav-dots">
+    <view 
+      wx:for="{{assessmentItems}}" 
+      wx:key="*this" 
+      class="nav-dot {{index <= currentIndex ? 'active' : ''}} {{scores[item] ? 'completed' : ''}}"
+      data-index="{{index}}"
+      bindtap="goToItem"
+    >
+      {{index + 1}}
+    </view>
+  </view>
+
+  <!-- 评估内容区域 -->
+  <view class="assessment-content" wx:if="{{!isCompleted}}">
+    <!-- 当前评估项 -->
+    <view class="current-item">
+      <view class="item-header">
+        <view class="item-number">第 {{currentIndex + 1}} 项</view>
+        <view class="item-name">{{assessmentItems[currentIndex]}}</view>
+        <view class="item-description">请根据患者实际情况选择评分</view>
+      </view>
+
+      <!-- 评分选项 -->
+      <view class="options-container">
+        <view 
+          class="option-card {{scores[assessmentItems[currentIndex]] === 1.0 ? 'selected' : ''}}"
+          data-value="1.0"
+          bindtap="selectOption"
+        >
+          <view class="option-label">功能正常或接近正常</view>
+        </view>
+        
+        <view 
+          class="option-card {{scores[assessmentItems[currentIndex]] === 1.2 ? 'selected' : ''}}"
+          data-value="1.2"
+          bindtap="selectOption"
+        >
+          <view class="option-label">轻度功能障碍</view>
+        </view>
+        
+        <view 
+          class="option-card {{scores[assessmentItems[currentIndex]] === 1.5 ? 'selected' : ''}}"
+          data-value="1.5"
+          bindtap="selectOption"
+        >
+          <view class="option-label">中度功能障碍</view>
+        </view>
+        
+        <view 
+          class="option-card {{scores[assessmentItems[currentIndex]] === 1.8 ? 'selected' : ''}}"
+          data-value="1.8"
+          bindtap="selectOption"
+        >
+          <view class="option-label">重度功能障碍</view>
+        </view>
+        
+        <view 
+          class="option-card {{scores[assessmentItems[currentIndex]] === 2.0 ? 'selected' : ''}}"
+          data-value="2.0"
+          bindtap="selectOption"
+        >
+          <view class="option-label">功能完全丧失</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button 
+        class="nav-btn prev-btn" 
+        wx:if="{{currentIndex > 0}}"
+        bindtap="goToPrev"
+      >
+        上一项
+      </button>
+      
+      <view class="btn-spacer"></view>
+      
+      <button 
+        class="nav-btn back-btn"
+        bindtap="goBack"
+      >
+        返回
+      </button>
+    </view>
+  </view>
+
+  <!-- 完成页面 -->
+  <view class="completion-content" wx:else>
+    <view class="completion-icon">✅</view>
+    <view class="completion-title">评估完成</view>
+    <view class="completion-subtitle">功能状态维度系数(FDC)</view>
+    <view class="fdc-coefficient">{{fdcCoefficient.toFixed(3)}}</view>
+    
+    <!-- 价格计算结果 -->
+    <view class="price-result" wx:if="{{priceResult}}">
+      <view class="price-title">康复费用评估</view>
+      <view class="mrs-level">MRS分级：{{priceResult.mrsLevel}}</view>
+      <view class="final-price">¥{{priceResult.finalPrice}}</view>
+    </view>
+    
+    <!-- 评估结果概览 -->
+    <view class="result-summary">
+      <view class="summary-title">评估结果概览</view>
+      <view class="summary-items">
+        <view 
+          wx:for="{{assessmentItems}}" 
+          wx:key="*this"
+          class="summary-item"
+        >
+          <view class="summary-name">{{item}}</view>
+          <view class="summary-score">{{scores[item] ? scores[item].toFixed(2) + '分' : '未评估'}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 完成后操作按钮 -->
+    <view class="completion-actions">
+      <button class="action-btn detail-btn" bindtap="viewDetails">
+        查看详情
+      </button>
+      <button class="action-btn reassess-btn" bindtap="reassess">
+        重新评估
+      </button>
+      <button class="action-btn complete-btn" bindtap="completeAndBack">
+        完成返回
+      </button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,73 @@
+<!-- pages/comma-assessment/comma-assessment.wxml -->
+<view class="page-container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="page-title">昏迷/植物状态评估</view>
+    <view class="page-subtitle">适用于无意识患者，评估6项核心生命功能</view>
+  </view>
+
+  <!-- 评估进度 -->
+  <view class="assessment-progress" wx:if="{{!isCompleted}}">
+    <view class="progress-info">
+      <text class="progress-text">评估进度</text>
+      <text class="progress-count">{{currentIndex + 1}}/{{assessmentItems.length}}</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{(currentIndex + 1) / assessmentItems.length * 100}}%"></view>
+    </view>
+  </view>
+
+  <!-- 当前评估项 -->
+  <view class="current-assessment" wx:if="{{!isCompleted}}">
+    <view class="assessment-title">
+      <text class="item-number">{{currentIndex + 1}}.</text>
+      <text class="item-name">{{assessmentItems[currentIndex]}}</text>
+    </view>
+    
+    <!-- 评分组件 -->
+    <view class="score-section">
+      <view class="score-title">请选择评分：</view>
+      <view class="score-buttons">
+        <button class="score-btn {{scores[assessmentItems[currentIndex]] === 0 ? 'active' : ''}}" 
+                bindtap="onScoreSelect" data-score="0">0分</button>
+        <button class="score-btn {{scores[assessmentItems[currentIndex]] === 1 ? 'active' : ''}}" 
+                bindtap="onScoreSelect" data-score="1">1分</button>
+        <button class="score-btn {{scores[assessmentItems[currentIndex]] === 2 ? 'active' : ''}}" 
+                bindtap="onScoreSelect" data-score="2">2分</button>
+        <button class="score-btn {{scores[assessmentItems[currentIndex]] === 3 ? 'active' : ''}}" 
+                bindtap="onScoreSelect" data-score="3">3分</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导航按钮 -->
+  <view class="navigation-buttons" wx:if="{{!isCompleted}}">
+    <button class="nav-btn prev" bindtap="prevItem" wx:if="{{currentIndex > 0}}">上一项</button>
+    <button class="nav-btn next" bindtap="nextItem" 
+            wx:if="{{scores[assessmentItems[currentIndex]] !== undefined}}">
+      {{currentIndex < assessmentItems.length - 1 ? '下一项' : '完成评估'}}
+    </button>
+  </view>
+
+  <!-- 完成评估页面 -->
+  <view class="completion-section" wx:if="{{isCompleted}}">
+    <view class="completion-icon">✅</view>
+    <view class="completion-title">评估完成</view>
+    <view class="completion-result">
+      <view class="result-item">
+        <text class="result-label">FDC系数：</text>
+        <text class="result-value">{{fdcCoefficient}}</text>
+      </view>
+    </view>
+    
+    <view class="completion-actions">
+      <button class="action-btn primary" bindtap="viewResults">查看详细结果</button>
+      <button class="action-btn secondary" bindtap="restartAssessment">重新评估</button>
+    </view>
+  </view>
+
+  <!-- 调试信息 -->
+  <view class="debug-info" wx:if="{{false}}">
+    <text>{{debugInfo}}</text>
+  </view>
+</view>

@@ -1,0 +1,200 @@
+/* pages/assessment/patient-info/index.wxss */
+
+/* 页面容器 */
+.page-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40rpx 20rpx;
+  box-sizing: border-box;
+}
+
+/* 页面头部 */
+.page-header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.page-title {
+  color: white;
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.page-subtitle {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 28rpx;
+}
+
+/* 表单容器 */
+.form-container {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 表单组 */
+.form-group {
+  margin-bottom: 30rpx;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 15rpx;
+  font-weight: 500;
+}
+
+.required {
+  color: #ff4d4f;
+  margin-right: 5rpx;
+}
+
+/* 表单输入框 */
+.form-input {
+  height: 80rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 10rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  background: #fafafa;
+}
+
+.form-input:focus {
+  border-color: #667eea;
+  background: white;
+}
+
+/* 单选按钮组 */
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 10rpx;
+  background: #fafafa;
+  transition: all 0.3s ease;
+}
+
+.radio-item.selected {
+  border-color: #667eea;
+  background: rgba(102, 126, 234, 0.1);
+}
+
+.radio-circle {
+  width: 24rpx;
+  height: 24rpx;
+  border: 2rpx solid #ccc;
+  border-radius: 50%;
+  margin-right: 15rpx;
+  position: relative;
+}
+
+.radio-circle.selected {
+  border-color: #667eea;
+  background: #667eea;
+}
+
+.radio-circle.selected::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12rpx;
+  height: 12rpx;
+  background: white;
+  border-radius: 50%;
+}
+
+.radio-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.radio-item.selected .radio-text {
+  color: #667eea;
+  font-weight: 500;
+}
+
+/* 选择器容器 */
+.picker-container {
+  height: 80rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 10rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  background: #fafafa;
+  display: flex;
+  align-items: center;
+  color: #333;
+}
+
+.picker-container:empty::before {
+  content: attr(placeholder);
+  color: #999;
+}
+
+/* 操作按钮 - 使用全局按钮样式 */
+.action-buttons {
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn-primary, .btn-secondary {
+  flex: 1;
+  padding: 20rpx 40rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  border-radius: 50rpx;
+  border: none;
+  margin: 0;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+}
+
+.btn-primary:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary[disabled] {
+  background: #ccc;
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+  color: white;
+}
+
+.btn-secondary:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.15);
+}
+
+/* 验证提示 */
+.validation-tip {
+  text-align: center;
+  color: #ff4d4f;
+  font-size: 24rpx;
+  margin-top: 20rpx;
+}

@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="header">
+    <text class="title">云函数快速测试</text>
+    <text class="subtitle">验证增强版定价引擎部署状态</text>
+  </view>
+  
+  <view class="test-section">
+    <view class="button-group">
+      <button type="primary" bindtap="onTestOldFunction" class="test-button">
+        测试旧版云函数 (pricing-engine-v2)
+      </button>
+      <button type="warn" bindtap="onTestEnhancedFunction" class="test-button">
+        测试增强版云函数 (pricing-engine-enhanced)
+      </button>
+      <button type="default" bindtap="onTestBasicFunction" class="test-button">
+        测试基础云函数 (calculatePricing)
+      </button>
+      <button type="warn" bindtap="onTestCriticalFunctions" class="test-button critical-test">
+        测试关键功能直接定级
+      </button>
+    </view>
+  </view>
+  
+  <view class="result-section" wx:if="{{testResult}}">
+    <text class="section-title">测试结果</text>
+    <view class="result-card">
+      <text class="result-label">云函数名称:</text>
+      <text class="result-value">{{testResult.functionName}}</text>
+      
+      <text class="result-label">调用状态:</text>
+      <text class="result-value {{testResult.success ? 'success' : 'error'}}">
+        {{testResult.success ? '成功 ✅' : '失败 ❌'}}
+      </text>
+      
+      <text class="result-label" wx:if="{{testResult.success}}">返回信息:</text>
+      <text class="result-value" wx:if="{{testResult.success}}">{{testResult.message}}</text>
+      
+      <text class="result-label" wx:if="{{!testResult.success}}">错误信息:</text>
+      <text class="result-value error" wx:if="{{!testResult.success}}">{{testResult.error}}</text>
+      
+      <text class="result-label" wx:if="{{testResult.data}}">数据详情:</text>
+      <view class="data-details" wx:if="{{testResult.data}}">
+        <text>{{JSON.stringify(testResult.data, null, 2)}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="log-section">
+    <text class="section-title">操作日志</text>
+    <scroll-view scroll-y class="log-container">
+      <view wx:for="{{logs}}" wx:key="index" class="log-item {{item.type || 'info'}}">
+        <text class="log-time">[{{item.time}}]</text>
+        <text class="log-message">{{item.message}}</text>
+      </view>
+    </scroll-view>
+    <button type="default" size="mini" bindtap="onClearLogs" class="clear-button">清空日志</button>
+  </view>
+</view>

@@ -1,0 +1,47 @@
+<!-- pages/result/result.wxml -->
+<view class="result-container">
+  <view wx:if="{{loading}}" class="loading">
+    <text>正在生成报告...</text>
+  </view>
+  
+  <view wx:else class="result-content">
+    <view class="result-header">
+      <text class="title">评估报告</text>
+      <text class="subtitle">脑卒中康复评估结果</text>
+    </view>
+    
+    <view class="patient-info-section">
+      <text class="section-title">患者信息</text>
+      <view class="info-grid">
+        <view class="info-item">
+          <text class="info-label">姓名：</text>
+          <text class="info-value">{{patientInfo.name}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">性别：</text>
+          <text class="info-value">{{patientInfo.gender}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">卒中类型：</text>
+          <text class="info-value">{{patientInfo.strokeType}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">瘫痪侧别：</text>
+          <text class="info-value">{{patientInfo.paralysisSide}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="result-section">
+      <text class="section-title">评估完成</text>
+      <text class="result-text">患者信息已成功提交，详细评估报告正在生成中。</text>
+      <text class="result-text">请稍后查看完整报告。</text>
+    </view>
+    
+    <view class="action-buttons">
+      <button class="secondary-btn" bindtap="goToAssessment">继续评估</button>
+      <button class="primary-btn" bindtap="generateReport">生成报告</button>
+      <button class="return-btn" bindtap="onReturnHome">返回首页</button>
+    </view>
+  </view>
+</view>

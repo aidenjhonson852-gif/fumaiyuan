@@ -1,0 +1,167 @@
+/* pages/assessment/status-description/index.wxss */
+
+/* 页面容器 */
+.page-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40rpx 20rpx;
+  box-sizing: border-box;
+}
+
+/* 页面头部 */
+.page-header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.page-title {
+  color: white;
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.page-subtitle {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 28rpx;
+}
+
+/* 状态卡片容器 */
+.status-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+  margin-bottom: 40rpx;
+}
+
+/* 状态卡片 */
+.status-card {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.status-card:active {
+  transform: translateY(-2rpx);
+  box-shadow: 0 6rpx 25rpx rgba(0, 0, 0, 0.15);
+}
+
+/* 状态头部 */
+.status-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 15rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.status-icon {
+  font-size: 40rpx;
+  margin-right: 15rpx;
+}
+
+.status-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+}
+
+.status-badge {
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+  color: white;
+  font-size: 22rpx;
+  padding: 6rpx 12rpx;
+  border-radius: 15rpx;
+  font-weight: bold;
+}
+
+/* 状态描述 */
+.status-description {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 20rpx;
+  background: #f8f9fa;
+  padding: 20rpx;
+  border-radius: 10rpx;
+  border-left: 4rpx solid #667eea;
+}
+
+/* 评估项目列表 */
+.assessment-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15rpx;
+}
+
+.item {
+  font-size: 26rpx;
+  color: #333;
+  padding: 12rpx 15rpx;
+  background: #f8f9fa;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+}
+
+.item::before {
+  content: "✓";
+  color: #4CAF50;
+  font-weight: bold;
+  margin-right: 8rpx;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  text-align: center;
+}
+
+/* 响应式设计 */
+@media screen and (max-width: 750rpx) {
+  .page-container {
+    padding: 30rpx 15rpx;
+  }
+  
+  .page-title {
+    font-size: 32rpx;
+  }
+  
+  .page-subtitle {
+    font-size: 26rpx;
+  }
+  
+  .status-cards {
+    gap: 25rpx;
+  }
+  
+  .status-card {
+    padding: 25rpx;
+  }
+  
+  .status-title {
+    font-size: 28rpx;
+  }
+  
+  .status-badge {
+    font-size: 20rpx;
+    padding: 5rpx 10rpx;
+  }
+  
+  .status-description {
+    font-size: 26rpx;
+    padding: 15rpx;
+  }
+  
+  .assessment-items {
+    grid-template-columns: 1fr;
+    gap: 12rpx;
+  }
+  
+  .item {
+    font-size: 24rpx;
+    padding: 10rpx 12rpx;
+  }
+}

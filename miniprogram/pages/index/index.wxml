@@ -1,0 +1,19 @@
+<view class="container">
+  <view class="header">
+    <text class="title">{{title}}</text>
+    <text class="subtitle">{{description}}</text>
+  </view>
+  
+  <view class="main-card">
+    <view class="section-title">选择意识状态</view>
+    
+    <view wx:for="{{statusList}}" wx:key="name" class="status-card" style="background: {{item.background}};" bindtap="startAssessment" data-index="{{index}}">
+      <view class="card-icon">{{item.icon}}</view>
+      <view class="card-content">
+        <view class="card-title">{{item.name}}状态评估</view>
+        <view class="card-desc">{{item.desc}}</view>
+        <view class="card-badge">{{item.items}}项评估</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,199 @@
+/* 历史记录详情页面 */
+.detail-page {
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+/* 导航栏 */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 32rpx;
+  background: #fff;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06);
+}
+
+.nav-left, .nav-right {
+  width: 80rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-left .iconfont, .nav-right .iconfont {
+  font-size: 32rpx;
+  color: #666;
+}
+
+.nav-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 加载状态 */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 400rpx;
+  color: #666;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #f0f0f0;
+  border-top: 4rpx solid #4A90E2;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 32rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 类型标识 */
+.type-badge {
+  margin: 32rpx;
+  padding: 16rpx 32rpx;
+  border-radius: 50rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #fff;
+}
+
+.type-badge.report {
+  background: linear-gradient(135deg, #67C23A 0%, #5DAF34 100%);
+}
+
+.type-badge.draft {
+  background: linear-gradient(135deg, #E6A23C 0%, #D9902D 100%);
+}
+
+/* 内容区域 */
+.content {
+  padding-bottom: 200rpx;
+}
+
+/* 信息区块 */
+.info-section {
+  margin-bottom: 32rpx;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 0 32rpx 16rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.section-title .iconfont {
+  font-size: 32rpx;
+}
+
+/* 信息卡片 */
+.info-card {
+  background: #fff;
+  margin: 0 32rpx;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.06);
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f8f8f8;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row .label {
+  font-size: 28rpx;
+  color: #666;
+  min-width: 180rpx;
+}
+
+.info-row .value {
+  font-size: 28rpx;
+  color: #333;
+  text-align: right;
+  flex: 1;
+  word-break: break-all;
+}
+
+.info-row .value.small {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 价格卡片 */
+.price-card {
+  background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+  border-radius: 20rpx;
+  padding: 48rpx 32rpx;
+  text-align: center;
+  color: #fff;
+  margin: 0 32rpx 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(74, 144, 226, 0.3);
+}
+
+.price-label {
+  font-size: 28rpx;
+  opacity: 0.9;
+  margin-bottom: 16rpx;
+}
+
+.price-value {
+  font-size: 64rpx;
+  font-weight: 700;
+}
+
+/* 底部操作栏 */
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-top: 1rpx solid #f0f0f0;
+  padding: 24rpx 32rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.06);
+}
+
+.action-btn {
+  width: 100%;
+  height: 80rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  font-size: 28rpx;
+  border: none;
+  font-weight: 500;
+}
+
+.action-btn.secondary {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+  color: #fff;
+}

@@ -1,0 +1,549 @@
+/* pages/report-generator/index.wxss */
+page {
+  background-color: #f0f9f0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+
+.container {
+  padding: 40rpx;
+  min-height: 100vh;
+  background-image: linear-gradient(to bottom, #f0f9f0, #e1f3e1);
+}
+
+/* 头部样式 */
+.header {
+  text-align: center;
+  margin-bottom: 60rpx;
+  padding: 40rpx;
+  background-color: #2e7d32;
+  color: white;
+  border-radius: 24rpx;
+  box-shadow: 0 10rpx 30rpx rgba(46, 125, 50, 0.2);
+}
+
+.header-icon {
+  font-size: 48rpx;
+  margin-bottom: 20rpx;
+}
+
+.header-title {
+  font-size: 56rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+}
+
+.header-subtitle {
+  font-size: 32rpx;
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+/* 主内容区域 */
+.main-content {
+  margin-bottom: 60rpx;
+}
+
+/* 评估区域样式 */
+.assessment-section {
+  background-color: white;
+  border-radius: 24rpx;
+  padding: 50rpx;
+  margin-bottom: 50rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.05);
+  border-left: 12rpx solid #4caf50;
+  transition: transform 0.3s ease;
+}
+
+.assessment-section:active {
+  transform: translateY(-10rpx);
+  box-shadow: 0 16rpx 40rpx rgba(0, 0, 0, 0.08);
+}
+
+.section-title {
+  color: #2e7d32;
+  font-size: 40rpx;
+  margin-bottom: 40rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #e8f5e9;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.title-icon {
+  background-color: #e8f5e9;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #2e7d32;
+}
+
+.options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.option-item {
+  padding: 30rpx;
+  border-radius: 16rpx;
+  background-color: #f9fdf9;
+  border: 2rpx solid #e0f2e0;
+  transition: all 0.2s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.option-item:active {
+  background-color: #e8f5e9;
+  border-color: #4caf50;
+}
+
+.option-item.selected {
+  background-color: #e8f5e9;
+  border-color: #2e7d32;
+  box-shadow: 0 0 0 4rpx rgba(46, 125, 50, 0.2);
+}
+
+.option-marker {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  border: 4rpx solid #a5d6a7;
+  margin-right: 30rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.option-item.selected .option-marker {
+  background-color: #2e7d32;
+  border-color: #2e7d32;
+}
+
+.option-item.selected .option-marker::after {
+  content: "";
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background-color: white;
+}
+
+.option-text {
+  flex-grow: 1;
+  font-size: 32rpx;
+  color: #333;
+  line-height: 1.5;
+}
+
+/* 报告区域样式 */
+.report-section {
+  background-color: white;
+  border-radius: 24rpx;
+  padding: 60rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.05);
+  margin-top: 40rpx;
+  border-top: 12rpx solid #2e7d32;
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40rpx;
+  flex-wrap: wrap;
+  gap: 30rpx;
+}
+
+.report-title {
+  color: #2e7d32;
+  font-size: 44rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.report-title .iconfont {
+  font-size: 40rpx;
+}
+
+.generate-btn {
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  padding: 24rpx 50rpx;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  box-shadow: 0 8rpx 20rpx rgba(46, 125, 50, 0.3);
+  transition: all 0.3s ease;
+}
+
+.generate-btn:active {
+  background-color: #1b5e20;
+  transform: translateY(-4rpx);
+  box-shadow: 0 10rpx 20rpx rgba(27, 94, 32, 0.3);
+}
+
+.generate-btn .iconfont {
+  font-size: 32rpx;
+}
+
+.generate-btn.disabled {
+  background-color: #a5d6a7 !important;
+  color: #ccc !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.generate-btn.disabled:active {
+  background-color: #a5d6a7 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.report-content {
+  background-color: #f9fdf9;
+  border-radius: 16rpx;
+  padding: 50rpx;
+  border: 2rpx solid #e0f2e0;
+  min-height: 400rpx;
+}
+
+.empty-report {
+  text-align: center;
+  color: #888;
+  padding: 80rpx 40rpx;
+  font-style: italic;
+}
+
+.empty-icon {
+  font-size: 96rpx;
+  margin-bottom: 30rpx;
+  color: #c8e6c9;
+}
+
+/* 报告页面样式 */
+.report-page {
+  display: none;
+}
+
+.report-page.active {
+  display: block;
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-title {
+  color: #2e7d32;
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 40rpx;
+  text-align: center;
+}
+
+.report-item {
+  margin-bottom: 30rpx;
+  padding-bottom: 30rpx;
+  border-bottom: 2rpx dashed #dcedc8;
+}
+
+.report-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.report-question {
+  font-weight: 600;
+  color: #2e7d32;
+  margin-bottom: 10rpx;
+  font-size: 34rpx;
+}
+
+.report-answer {
+  color: #555;
+  font-size: 32rpx;
+  line-height: 1.6;
+}
+
+/* 翻页按钮样式 - 修复显示问题 */
+.report-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 50rpx;
+  padding-top: 40rpx;
+  border-top: 2rpx solid #e0f2e0;
+}
+
+.report-nav-btn {
+  background-color: #2e7d32;
+  color: white !important;
+  border: none;
+  padding: 20rpx 40rpx;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  transition: all 0.3s ease;
+  text-shadow: 0 1rpx 2rpx rgba(0,0,0,0.3);
+  opacity: 1;
+  visibility: visible;
+}
+
+.report-nav-btn:active {
+  background-color: #1b5e20;
+}
+
+.report-nav-btn.disabled {
+  background-color: #a5d6a7;
+  color: #ccc !important;
+  opacity: 0.6;
+}
+
+.report-nav-btn.disabled:active {
+  background-color: #a5d6a7;
+}
+
+.report-nav-btn .iconfont {
+  font-size: 30rpx;
+  color: inherit !important;
+}
+
+/* 第二页报告样式 - 统一绿色主题 */
+.coefficient-results {
+  background-color: #f1f8e9;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  margin-top: 40rpx;
+  border: 2rpx solid #4caf50;
+}
+
+.coefficient-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+  padding: 16rpx 0;
+  border-bottom: 2rpx dashed #4caf50;
+}
+
+.coefficient-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.coefficient-name {
+  font-weight: 600;
+  color: #2e7d32;
+  font-size: 32rpx;
+}
+
+.coefficient-value {
+  font-weight: 600;
+  color: #2e7d32;
+  font-size: 32rpx;
+}
+
+.difficulty-coefficient {
+  background-color: #e8f5e9;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  margin: 40rpx 0;
+  text-align: center;
+  border: 4rpx solid #4caf50;
+}
+
+.difficulty-coefficient text:first-child {
+  display: block;
+  font-size: 32rpx;
+  color: #2e7d32;
+  margin-bottom: 10rpx;
+}
+
+.difficulty-value {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: #1b5e20;
+}
+
+.price-section {
+  background-color: #f1f8e9;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  margin-top: 40rpx;
+  border-left: 10rpx solid #4caf50;
+}
+
+.price-title {
+  color: #2e7d32;
+  font-weight: 700;
+  margin-bottom: 30rpx;
+  font-size: 36rpx;
+}
+
+.price-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+  padding: 16rpx 0;
+}
+
+.price-item.final-price-item {
+  margin-top: 30rpx;
+  padding-top: 30rpx;
+  border-top: 4rpx solid #4caf50;
+}
+
+.price-label {
+  font-weight: 600;
+  color: #2e7d32;
+  font-size: 32rpx;
+}
+
+.price-value {
+  font-weight: 700;
+  color: #2e7d32;
+  font-size: 32rpx;
+}
+
+.final-price {
+  font-size: 48rpx;
+  color: #d32f2f;
+  font-weight: 800;
+}
+
+.note-section {
+  background-color: #f1f8e9;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  margin-top: 40rpx;
+  border: 2rpx solid #4caf50;
+}
+
+.note-title {
+  color: #2e7d32;
+  font-weight: 700;
+  margin-bottom: 20rpx;
+  font-size: 34rpx;
+}
+
+.note-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.note-list text {
+  color: #2e7d32;
+  font-size: 30rpx;
+  line-height: 1.5;
+}
+
+/* 操作按钮样式 */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 30rpx;
+  margin-top: 40rpx;
+}
+
+.action-btn {
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  padding: 20rpx 40rpx;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  transition: all 0.3s ease;
+  text-shadow: 0 1rpx 2rpx rgba(0,0,0,0.3);
+}
+
+.action-btn:active {
+  background-color: #388e3c;
+}
+
+.action-btn.secondary {
+  background-color: #4caf50;
+}
+
+.action-btn.secondary:active {
+  background-color: #388e3c;
+}
+
+.action-btn .iconfont {
+  font-size: 30rpx;
+}
+
+/* 底部样式 */
+.footer {
+  text-align: center;
+  margin-top: 60rpx;
+  padding: 40rpx;
+  color: #666;
+  font-size: 28rpx;
+  border-top: 2rpx solid #dcedc8;
+}
+
+/* 图标字体样式 */
+.iconfont {
+  font-family: 'iconfont';
+}
+
+/* 新增图标 */
+.icon-chevron-left::before { content: "◀"; }
+.icon-chevron-right::before { content: "▶"; }
+.icon-share::before { content: "📤"; }
+.icon-refresh::before { content: "🔄"; }
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .report-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .generate-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .header-title {
+    font-size: 48rpx;
+  }
+  
+  .section-title {
+    font-size: 36rpx;
+  }
+  
+  .option-text {
+    font-size: 28rpx;
+  }
+}

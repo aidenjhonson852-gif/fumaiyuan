@@ -1,0 +1,251 @@
+<!-- pages/functional-assessment/functional-assessment.wxml -->
+<view class="container">
+  <view class="header">
+    <text class="title">功能状态评估</text>
+    <text class="subtitle">{{subtitle}}</text>
+  </view>
+  
+  <scroll-view scroll-y class="scroll-view">
+    <form bindsubmit="submitForm">
+      
+      <!-- 动态序号显示：根据意识状态显示正确的序号 -->
+      
+      <!-- 1. 行走功能 -->
+      <view class="form-item" wx:if="{{functionalItems.walkingFunction}}">
+        <text class="form-label">{{itemIndexes.walkingFunction || 1}}. 行走功能</text>
+        <picker 
+          id="walkingFunctionPicker"
+          mode="selector" 
+          range="{{walkingFunctionOptions}}"
+          value="{{walkingFunctionIndex}}"
+          bindchange="onWalkingFunctionChange"
+        >
+          <view class="picker {{walkingFunctionText.includes('请选择') ? 'placeholder' : ''}}">
+            {{walkingFunctionText}}
+          </view>
+        </picker>
+      </view>
+      
+      <!-- 2. 转移能力 -->
+      <view class="form-item" wx:if="{{functionalItems.transferAbility}}">
+        <text class="form-label">{{itemIndexes.transferAbility || 2}}. 转移能力</text>
+        <picker 
+          id="transferAbilityPicker"
+          mode="selector" 
+          range="{{transferAbilityOptions}}"
+          value="{{transferAbilityIndex}}"
+          bindchange="onTransferAbilityChange"
+        >
+          <view class="picker {{transferAbilityText.includes('请选择') ? 'placeholder' : ''}}">
+            {{transferAbilityText}}
+          </view>
+        </picker>
+      </view>
+      
+      <!-- 3. 上肢近端功能 -->
+      <view class="form-item" wx:if="{{functionalItems.upperLimbProximal}}">
+        <text class="form-label">{{itemIndexes.upperLimbProximal || 3}}. 上肢近端功能</text>
+        <picker 
+          id="upperLimbProximalPicker"
+          mode="selector" 
+          range="{{upperLimbProximalOptions}}"
+          value="{{upperLimbProximalIndex}}"
+          bindchange="onUpperLimbProximalChange"
+        >
+          <view class="picker {{upperLimbProximalText.includes('请选择') ? 'placeholder' : ''}}">
+            {{upperLimbProximalText}}
+          </view>
+        </picker>
+      </view>
+      
+      <!-- 4. 手部精细功能 -->
+      <view class="form-item" wx:if="{{functionalItems.handFineMotor}}">
+        <text class="form-label">{{itemIndexes.handFineMotor || 4}}. 手部精细功能</text>
+        <picker 
+          id="handFineMotorPicker"
+          mode="selector" 
+          range="{{handFineMotorOptions}}"
+          value="{{handFineMotorIndex}}"
+          bindchange="onHandFineMotorChange"
+        >
+          <view class="picker {{handFineMotorText.includes('请选择') ? 'placeholder' : ''}}">
+            {{handFineMotorText}}
+          </view>
+        </picker>
+      </view>
+      
+      <!-- 5. 吞咽安全 -->
+      <view class="form-item" wx:if="{{functionalItems.swallowingSafety}}">
+        <text class="form-label">{{itemIndexes.swallowingSafety || 5}}. 吞咽安全</text>
+        <picker 
+          id="swallowingSafetyPicker"
+          mode="selector" 
+          range="{{swallowingSafetyOptions}}"
+          value="{{swallowingSafetyIndex}}"
+          bindchange="onSwallowingSafetyChange"
+        >
+          <view class="picker {{swallowingSafetyText.includes('请选择') ? 'placeholder' : ''}}">
+            {{swallowingSafetyText}}
+          </view>
+        </picker>
+      </view>
+      
+      <!-- 6. 听懂能力 -->
+      <view class="form-item" wx:if="{{functionalItems.listeningAbility}}">
+        <text class="form-label">{{itemIndexes.listeningAbility || 6}}. 听懂能力</text>
+        <picker 
+          id="listeningAbilityPicker"
+          mode="selector" 
+          range="{{listeningAbilityOptions}}"
+          value="{{listeningAbilityIndex}}"
+          bindchange="onListeningAbilityChange"
+        >
+          <view class="picker {{listeningAbilityText.includes('请选择') ? 'placeholder' : ''}}">
+            {{listeningAbilityText}}
+          </view>
+        </picker>
+      </view>
+      
+      <!-- 7. 说话能力 -->
+      <view class="form-item" wx:if="{{functionalItems.speakingAbility}}">
+        <text class="form-label">{{itemIndexes.speakingAbility || 7}}. 说话能力</text>
+        <picker 
+          id="speakingAbilityPicker"
+          mode="selector" 
+          range="{{speakingAbilityOptions}}"
+          value="{{speakingAbilityIndex}}"
+          bindchange="onSpeakingAbilityChange"
+        >
+          <view class="picker {{speakingAbilityText.includes('请选择') ? 'placeholder' : ''}}">
+            {{speakingAbilityText}}
+          </view>
+        </picker>
+      </view>
+      
+      <!-- 8. 认知功能 -->
+      <view class="form-item" wx:if="{{functionalItems.cognitiveFunction}}">
+        <text class="form-label">{{itemIndexes.cognitiveFunction || 8}}. 认知功能</text>
+        <picker 
+          id="cognitiveFunctionPicker"
+          mode="selector" 
+          range="{{cognitiveFunctionOptions}}"
+          value="{{cognitiveFunctionIndex}}"
+          bindchange="onCognitiveFunctionChange"
+        >
+          <view class="picker {{cognitiveFunctionText.includes('请选择') ? 'placeholder' : ''}}">
+            {{cognitiveFunctionText}}
+          </view>
+        </picker>
+      </view>
+      
+      <!-- 9. 自理能力 -->
+      <view class="form-item" wx:if="{{functionalItems.selfCareAbility}}">
+        <text class="form-label">{{itemIndexes.selfCareAbility || 9}}. 自理能力</text>
+        <picker 
+          id="selfCareAbilityPicker"
+          mode="selector" 
+          range="{{selfCareAbilityOptions}}"
+          value="{{selfCareAbilityIndex}}"
+          bindchange="onSelfCareAbilityChange"
+        >
+          <view class="picker {{selfCareAbilityText.includes('请选择') ? 'placeholder' : ''}}">
+            {{selfCareAbilityText}}
+          </view>
+        </picker>
+      </view>
+      
+      <!-- 10. 二便控制 -->
+      <view class="form-item" wx:if="{{functionalItems.bowelBladderControl}}">
+        <text class="form-label">{{itemIndexes.bowelBladderControl || 10}}. 二便控制</text>
+        <picker 
+          id="bowelBladderControlPicker"
+          mode="selector" 
+          range="{{bowelBladderControlOptions}}"
+          value="{{bowelBladderControlIndex}}"
+          bindchange="onBowelBladderControlChange"
+        >
+          <view class="picker {{bowelBladderControlText.includes('请选择') ? 'placeholder' : ''}}">
+            {{bowelBladderControlText}}
+          </view>
+        </picker>
+      </view>
+      
+      <!-- 11. 躯干控制 -->
+      <view class="form-item" wx:if="{{functionalItems.trunkControl}}">
+        <text class="form-label">{{itemIndexes.trunkControl || 11}}. 躯干控制</text>
+        <picker 
+          id="trunkControlPicker"
+          mode="selector" 
+          range="{{trunkControlOptions}}"
+          value="{{trunkControlIndex}}"
+          bindchange="onTrunkControlChange"
+        >
+          <view class="picker {{trunkControlText.includes('请选择') ? 'placeholder' : ''}}">
+            {{trunkControlText}}
+          </view>
+        </picker>
+      </view>
+      
+      <!-- 12. 站立平衡 -->
+      <view class="form-item" wx:if="{{functionalItems.standingBalance}}">
+        <text class="form-label">{{itemIndexes.standingBalance || 12}}. 站立平衡</text>
+        <picker 
+          id="standingBalancePicker"
+          mode="selector" 
+          range="{{standingBalanceOptions}}"
+          value="{{standingBalanceIndex}}"
+          bindchange="onStandingBalanceChange"
+        >
+          <view class="picker {{standingBalanceText.includes('请选择') ? 'placeholder' : ''}}">
+            {{standingBalanceText}}
+          </view>
+        </picker>
+      </view>
+      
+      <!-- 13. 肢体感觉 -->
+      <view class="form-item" wx:if="{{functionalItems.limbSensation}}">
+        <text class="form-label">{{itemIndexes.limbSensation || 13}}. 肢体感觉</text>
+        <picker 
+          id="limbSensationPicker"
+          mode="selector" 
+          range="{{limbSensationOptions}}"
+          value="{{limbSensationIndex}}"
+          bindchange="onLimbSensationChange"
+        >
+          <view class="picker {{limbSensationText.includes('请选择') ? 'placeholder' : ''}}">
+            {{limbSensationText}}
+          </view>
+        </picker>
+      </view>
+      
+      <!-- 14. 面部功能 -->
+      <view class="form-item" wx:if="{{functionalItems.facialFunction}}">
+        <text class="form-label">{{itemIndexes.facialFunction || 14}}. 面部功能</text>
+        <picker 
+          id="facialFunctionPicker"
+          mode="selector" 
+          range="{{facialFunctionOptions}}"
+          value="{{facialFunctionIndex}}"
+          bindchange="onFacialFunctionChange"
+        >
+          <view class="picker {{facialFunctionText.includes('请选择') ? 'placeholder' : ''}}">
+            {{facialFunctionText}}
+          </view>
+        </picker>
+      </view>
+      
+      <!-- 提交按钮 -->
+      <view class="form-actions">
+        <button 
+          type="primary"
+          class="submit-button primary-button" 
+          form-type="submit"
+          hover-class="none"
+          bindtap="submitForm"
+        >
+          <text class="btn-text">查看定价结果</text>
+        </button>
+      </view>
+    </form>
+  </scroll-view>
+</view>

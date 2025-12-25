@@ -1,0 +1,98 @@
+<!--pages/assessment/result.wxml-->
+<view class="result-container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="success-icon">✅</view>
+    <view class="title">评估完成</view>
+    <view class="subtitle">您的康复评估已成功完成</view>
+  </view>
+
+  <!-- 价格信息表格 -->
+  <view class="price-card">
+    <view class="price-title">康复费用明细</view>
+    
+    <view class="price-item">
+      <text class="price-label">MRS分级:</text>
+      <text class="price-value mrs-level">{{mrsLevel || '2级'}}</text>
+    </view>
+    
+    <view class="price-item mrs-description" wx:if="{{mrsLevel}}">
+      <text class="price-label">分级说明:</text>
+      <text class="price-desc">{{getMRSDescription(mrsLevel)}}</text>
+    </view>
+    
+    <view class="price-item">
+      <text class="price-label">基础价格:</text>
+      <text class="price-value">¥{{basePrice || 59800}}</text>
+    </view>
+    
+    <view class="price-divider"></view>
+    
+    <view class="price-item">
+      <text class="price-label">功能状态系数(FDC):</text>
+      <text class="price-value">{{fdcCoefficient || 1.0}}</text>
+    </view>
+    
+    <view class="price-item">
+      <text class="price-label">总难度系数(TDC):</text>
+      <text class="price-value">{{tdcCoefficient || 1.0}}</text>
+    </view>
+    
+    <view class="price-item">
+      <text class="price-label">核心障碍系数(CDC):</text>
+      <text class="price-value">{{cdcCoefficient || 1.0}}</text>
+    </view>
+    
+    <view class="price-divider"></view>
+    
+    <view class="price-total">
+      <text class="total-label">最终康复费用:</text>
+      <text class="total-value">¥{{finalPrice || 59800}}</text>
+    </view>
+  </view>
+
+  <!-- 三个操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn-save" bindtap="saveReport">
+      保存报告
+    </button>
+    
+    <button class="btn-share" bindtap="shareResult">
+      分享结果
+    </button>
+    
+    <button class="btn-reassess" bindtap="startNewAssessment">
+      重新评估
+    </button>
+  </view>
+
+  <!-- 重要提示部分 -->
+  <view class="important-notice">
+    <view class="notice-title">
+      <text class="notice-icon">⚠️</text>
+      <text>重要提示</text>
+    </view>
+    <view class="notice-content">
+      <view class="notice-item">• 本评估结果仅供参考，具体康复方案请咨询专业医师</view>
+      <view class="notice-item">• 康复费用可能根据实际情况有所调整</view>
+      <view class="notice-item">• 建议定期进行康复评估以调整治疗方案</view>
+      <view class="notice-item">• 如有疑问请联系康复中心客服</view>
+    </view>
+  </view>
+
+  <!-- 评估信息 -->
+  <view class="assessment-info">
+    <view class="info-item">
+      <text class="info-label">评估ID：</text>
+      <text class="info-value">{{assessmentId || 'TEST-' + Date.now()}}</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">完成时间：</text>
+      <text class="info-value">{{completionTime}}</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">评估状态：</text>
+      <text class="info-value status-success">已完成</text>
+    </view>
+  </view>
+</view>

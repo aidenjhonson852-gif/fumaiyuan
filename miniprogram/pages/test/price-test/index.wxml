@@ -1,0 +1,16 @@
+<!-- pages/test/price-test/index.wxml -->
+<view class="container">
+  <view class="header">价格计算测试页面</view>
+  
+  <view wx:for="{{testResults}}" wx:key="index" class="test-result">
+    <view class="test-name">{{item.name}}</view>
+    <view class="test-detail">MRS分级: {{item.result.mrsLevel}}</view>
+    <view class="test-detail">基础价格: ¥{{item.result.basePrice}}</view>
+    <view class="test-detail">最终价格: ¥{{item.result.finalPrice}}</view>
+    <view class="test-detail">功能状态系数: {{item.result.coefficients.functionState.toFixed(3)}}</view>
+    <view class="test-detail">总难度系数: {{item.result.coefficients.totalDifficulty.toFixed(3)}}</view>
+    <view class="divider"></view>
+  </view>
+  
+  <button bindtap="runPriceTests" class="test-btn">重新运行测试</button>
+</view>

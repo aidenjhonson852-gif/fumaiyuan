@@ -1,0 +1,320 @@
+// pages/patient-info/patient-info.js
+
+// 先定义辅助函数，放在Page外部
+function getTodayDate() {
+  const now = new Date();
+  return now.toISOString().split('T')[0];
+}
+
+function calculateSelectedIndex(array, targetValue) {
+  if (!array || !targetValue) return 0;
+  for (let i = 0; i < array.length; i++) {
+    if (array[i].value === targetValue) {
+      return i;
+    }
+  }
+  return 0;
+}
+
+Page({
+  data: {
+    // 患者信息数据结构
+    patientInfo: {
+      name: '',
+      gender: '男',
+      birthDate: '',
+      strokeType: '缺血型',
+      paralysisSide: '左侧偏瘫',
+      onsetDate: '',
+      assessmentDate: getTodayDate() // 使用外部函数
+    },
+    
+    // 卒中类型选项
+    strokeTypes: [
+      { value: '缺血型', label: '缺血型' },
+      { value: '出血型(<30ml)', label: '出血型(<30ml)，非关键区' },
+      { value: '出血型(30-60ml或关键区)', label: '出血型(30-60ml)或关键区出血' },
+      { value: '出血型(>60ml或脑干)', label: '出血型(>60ml)或原发性脑干出血' }
+    ],
+    
+    // 瘫痪侧别选项
+    paralysisSides: [
+      { value: '左侧偏瘫', label: '左侧偏瘫' },
+      { value: '右侧偏瘫', label: '右侧偏瘫' },
+      { value: '双侧偏瘫', label: '双侧偏瘫' },
+      { value: '四肢瘫', label: '四肢瘫/全瘫' },
+      { value: '交叉瘫', label: '交叉瘫' },
+      { value: '单瘫', label: '单瘫' },
+      { value: '无明确肢体瘫痪', label: '无明确肢体瘫痪' }
+    ],
+    
+    // 选择器索引（简化WXML中的复杂表达式）
+    selectedGenderIndex: 0,
+    selectedStrokeTypeIndex: 0,
+    selectedParalysisSideIndex: 0,
+    
+    // 验证错误信息
+    errors: {}
+  },
+  
+  onLoad: function() {
+    // 计算选择器默认索引
+    const strokeTypeIndex = calculateSelectedIndex(this.data.strokeTypes, this.data.patientInfo.strokeType);
+    const paralysisSideIndex = calculateSelectedIndex(this.data.paralysisSides, this.data.patientInfo.paralysisSide);
+    
+    this.setData({
+      selectedStrokeTypeIndex: strokeTypeIndex,
+      selectedParalysisSideIndex: paralysisSideIndex,
+      'patientInfo.assessmentDate': getTodayDate()
+    });
+  },
+  
+  // 表单输入处理
+  onInputChange: function(e) {
+    const { field } = e.currentTarget.dataset;
+    const value = e.detail.value;
+    
+    // 清除该字段的错误信息
+    const errors = this.data.errors;
+    delete errors[field];
+    
+    this.setData({
+      [`patientInfo.${field}`]: value,
+      errors: errors
+    });
+  },
+  
+  // 日期选择器处理
+  onDateChange: function(e) {
+    const { field } = e.currentTarget.dataset;
+    const value = e.detail.value;
+    
+    this.setData({
+      [`patientInfo.${field}`]: value
+    });
+  },
+  
+  // 性别选择
+  onGenderChange: function(e) {
+    const index = parseInt(e.detail.value);
+    const gender = index === 1 ? '女' : '男';
+    
+    this.setData({
+      'patientInfo.gender': gender,
+      selectedGenderIndex: index
+    });
+  },
+  
+  // 卒中类型选择
+  onStrokeTypeChange: function(e) {
+    const index = parseInt(e.detail.value);
+    const strokeType = this.data.strokeTypes[index].value;
+    
+    this.setData({
+      'patientInfo.strokeType': strokeType,
+      selectedStrokeTypeIndex: index
+    });
+  },
+  
+  // 瘫痪侧别选择
+  onParalysisSideChange: function(e) {
+    const index = parseInt(e.detail.value);
+    const paralysisSide = this.data.paralysisSides[index].value;
+    
+    this.setData({
+      'patientInfo.paralysisSide': paralysisSide,
+      selectedParalysisSideIndex: index
+    });
+  },
+  
+  // 表单验证
+  validateForm: function() {
+    const patientInfo = this.data.patientInfo;
+    const errors = {};
+    let isValid = true;
+    
+    // 必填字段验证
+    if (!patientInfo.name || patientInfo.name.trim() === '') {
+      errors.name = '请输入患者姓名';
+      isValid = false;
+    }
+    
+    if (!patientInfo.birthDate) {
+      errors.birthDate = '请选择出生日期';
+      isValid = false;
+    }
+    
+    if (!patientInfo.strokeType) {
+      errors.strokeType = '请选择卒中类型';
+      isValid = false;
+    }
+    
+    if (!patientInfo.paralysisSide) {
+      errors.paralysisSide = '请选择瘫痪侧别';
+      isValid = false;
+    }
+    
+    if (!patientInfo.onsetDate) {
+      errors.onsetDate = '请选择发病日期';
+      isValid = false;
+    }
+    
+    // 日期逻辑验证
+    if (patientInfo.onsetDate && patientInfo.birthDate) {
+      const birthDate = new Date(patientInfo.birthDate);
+      const onsetDate = new Date(patientInfo.onsetDate);
+      
+      if (onsetDate < birthDate) {
+        errors.onsetDate = '发病日期不能早于出生日期';
+        isValid = false;
+      }
+    }
+    
+    this.setData({ errors });
+    return isValid;
+  },
+  
+  // 提交患者信息
+  onSubmit: function() {
+    console.log('提交患者信息:', this.data.patientInfo);
+    
+    // 验证表单
+    if (!this.validateForm()) {
+      wx.showToast({
+        title: '请填写完整的患者信息',
+        icon: 'none',
+        duration: 2000
+      });
+      return;
+    }
+    
+    // 计算年龄范围
+    const age = this.calculateAge(this.data.patientInfo.birthDate);
+    let ageRange = '';
+    if (age < 55) ageRange = '＜55岁';
+    else if (age <= 60) ageRange = '56-60岁';
+    else if (age <= 65) ageRange = '61-65岁';
+    else if (age <= 70) ageRange = '66-70岁';
+    else if (age <= 75) ageRange = '71-75岁';
+    else if (age <= 80) ageRange = '76-80岁';
+    else ageRange = '>80岁';
+    
+    // 构造符合定价模型的数据格式
+    const patientData = {
+      patientName: this.data.patientInfo.name,
+      gender: this.data.patientInfo.gender,
+      strokeType: this.data.patientInfo.strokeType,
+      paralysisSide: this.data.patientInfo.paralysisSide,
+      consciousnessType: wx.getStorageSync('currentConsciousness') || '清醒',
+      age: age,
+      ageRange: ageRange,
+      illnessDuration: '6个月-2年（平台期）', // 默认值，可在后续评估中修改
+      familySupport: '支持意愿较强' // 默认值，可在后续评估中修改
+    };
+    
+    // 保存患者数据
+    wx.setStorageSync('currentPatientData', patientData);
+    console.log('患者信息保存成功:', patientData);
+    
+    // 显示成功提示
+    wx.showToast({
+      title: '信息提交成功',
+      icon: 'success',
+      duration: 1500,
+      success: () => {
+        // 延迟跳转，让用户看到成功提示
+        setTimeout(() => {
+          this.navigateToFunctionAssessment();
+        }, 1500);
+      }
+    });
+  },
+  
+  // 跳转到功能评估页面
+  navigateToFunctionAssessment: function() {
+    const consciousnessType = wx.getStorageSync('currentConsciousness') || '清醒';
+    
+    // 跳转到功能评估页面
+    wx.navigateTo({
+      url: `/pages/assessment/assessment?consciousnessType=${consciousnessType}`,
+      fail: (err) => {
+        console.error('跳转失败:', err);
+        wx.showModal({
+          title: '提示', 
+          content: '功能评估页面加载失败',
+          showCancel: false
+        });
+      }
+    });
+  },
+
+  // 生成模拟报告（临时方案）
+  generateMockReport: function() {
+    const consciousnessType = wx.getStorageSync('currentConsciousness') || '清醒';
+    const patientData = wx.getStorageSync('currentPatientData') || {};
+    
+    // 创建模拟的功能评估数据（根据意识状态）
+    let mockFunctionScores = {};
+    if (consciousnessType === '清醒') {
+      mockFunctionScores = {
+        '行走功能': 1.2,
+        '转移能力': 1.1,
+        '自理能力': 1.0,
+        '吞咽安全': 1.1,
+        '认知功能': 1.1
+      };
+    } else if (consciousnessType === '模糊') {
+      mockFunctionScores = {
+        '行走功能': 1.4,
+        '转移能力': 1.3,
+        '自理能力': 1.2,
+        '吞咽安全': 1.3,
+        '认知功能': 1.3
+      };
+    } else if (consciousnessType === '微意识') {
+      mockFunctionScores = {
+        '行走功能': 1.6,
+        '转移能力': 1.4,
+        '自理能力': 1.3,
+        '吞咽安全': 1.4,
+        '认知功能': 1.4
+      };
+    } else {
+      mockFunctionScores = {
+        '行走功能': 1.8,
+        '转移能力': 1.6,
+        '自理能力': 1.4,
+        '吞咽安全': 1.6,
+        '认知功能': 1.5
+      };
+    }
+    
+    // 创建模拟的神经损伤评估数据
+    const mockNeuralScores = {
+      '卒中类型与部位': patientData.strokeType || '缺血型',
+      '病灶范围与数量': '单发病灶',
+      '急性期并发症': '无并发症',
+      '复发与累积损伤': '首次发病',
+      '瘫痪范围': patientData.paralysisSide || '左侧偏瘫'
+    };
+    
+    // 创建模拟的身体基础评估数据
+    const mockBasicScores = {
+      '基础病控制': 1,
+      '营养与代谢': 1.1,
+      '情绪与动机': 1
+    };
+    
+    // 保存模拟数据
+    wx.setStorageSync('currentFunctionScores', mockFunctionScores);
+    wx.setStorageSync('currentNeuralScores', mockNeuralScores);
+    wx.setStorageSync('currentBasicScores', mockBasicScores);
+    
+    console.log('模拟评估数据已保存');
+    
+    // 跳转到报告生成页面
+    wx.navigateTo({
+      url: '/pages/reportSubmit/reportSubmit'
+    });
+  }
+});

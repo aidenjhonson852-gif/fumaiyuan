@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "卒中评估报告生成器",
+  "navigationBarBackgroundColor": "#2e7d32",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#f0f9f0",
+  "enablePullDownRefresh": false,
+  "usingComponents": {}
+}

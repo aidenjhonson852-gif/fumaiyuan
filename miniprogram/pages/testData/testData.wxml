@@ -1,0 +1,7 @@
+<!-- 替换整个文件内容 -->
+<view class="container">
+  <text>测试页面已打开！</text>
+  <text>当前时间：{{currentTime}}</text>
+  <text>页面状态：{{status}}</text>
+  <button bindtap="testQuery">测试查询数据</button>
+</view>

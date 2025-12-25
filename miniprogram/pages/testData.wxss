@@ -1,0 +1,149 @@
+.container {
+  padding: 20rpx;
+  font-size: 28rpx;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.header {
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #e0e0e0;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.env {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.control-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.tip {
+  font-size: 24rpx;
+  color: #1890ff;
+}
+
+.loading, .error, .empty {
+  text-align: center;
+  padding: 100rpx 0;
+  font-size: 32rpx;
+}
+
+.error {
+  color: #ff4d4f;
+  background-color: #fff2f0;
+  border: 1rpx solid #ffccc7;
+  border-radius: 10rpx;
+  padding: 40rpx 20rpx;
+  margin: 20rpx 0;
+}
+
+.empty {
+  color: #999;
+}
+
+.data-table {
+  background-color: white;
+  border-radius: 10rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+  margin-bottom: 30rpx;
+}
+
+.table-header {
+  display: flex;
+  background-color: #1890ff;
+  color: white;
+  padding: 25rpx 20rpx;
+  font-weight: bold;
+  border-bottom: 1rpx solid #e0e0e0;
+}
+
+.table-row {
+  display: flex;
+  padding: 25rpx 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  transition: background-color 0.3s;
+}
+
+.table-row:active {
+  background-color: #f5f5f5;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.col-index {
+  width: 80rpx;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.col-level {
+  flex: 2;
+  padding: 0 20rpx;
+}
+
+.col-price {
+  flex: 1;
+  text-align: right;
+  color: #1890ff;
+  font-weight: bold;
+}
+
+.col-status {
+  width: 80rpx;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.active {
+  color: #52c41a;
+}
+
+.inactive {
+  color: #ff4d4f;
+}
+
+.summary {
+  padding: 25rpx;
+  background-color: #e6f7ff;
+  border-top: 1rpx solid #91d5ff;
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+}
+
+.instructions {
+  background-color: white;
+  padding: 30rpx;
+  border-radius: 10rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+}
+
+.subtitle {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 15rpx;
+  color: #1890ff;
+}
+
+.instructions text {
+  display: block;
+  margin-bottom: 10rpx;
+  font-size: 26rpx;
+  color: #666;
+}

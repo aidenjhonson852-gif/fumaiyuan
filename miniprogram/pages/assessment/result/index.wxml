@@ -1,0 +1,58 @@
+<!-- pages/assessment/result/index.wxml -->
+<view class="container">
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-text">正在计算结果...</view>
+  </view>
+
+  <!-- 结果显示 -->
+  <view class="result-container" wx:else>
+    <!-- 头部 -->
+    <view class="header">
+      <view class="title">评估完成</view>
+      <view class="subtitle">卒中康复评估结果</view>
+    </view>
+
+    <!-- 核心结果 -->
+    <view class="core-result">
+      <view class="mrs-section">
+        <text class="mrs-label">MRS分级</text>
+        <text class="mrs-value">{{mrsLevel}}</text>
+      </view>
+      
+      <view class="fdc-section">
+        <text class="fdc-label">功能状态维度系数</text>
+        <text class="fdc-value">{{fdcCoefficient.toFixed(3)}}</text>
+      </view>
+      
+      <view class="price-section">
+        <text class="price-label">康复费用评估</text>
+        <text class="price-value">¥{{finalPrice}}</text>
+      </view>
+    </view>
+
+    <!-- 意识状态 -->
+    <view class="consciousness-section">
+      <text class="section-title">意识状态</text>
+      <text class="consciousness-value">{{parsedData.consciousness}}</text>
+    </view>
+
+    <!-- 评估项目概览 -->
+    <view class="items-section">
+      <text class="section-title">评估结果概览</text>
+      <view class="items-list">
+        <view class="item" wx:for="{{parsedData.assessmentItems}}" wx:key="*this">
+          <text class="item-check">✓</text>
+          <text class="item-name">{{item}}：{{parsedData.descriptions && parsedData.descriptions[item] ? parsedData.descriptions[item] : '未评估'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="actions">
+      <button class="action-btn primary" bindtap="viewDetails">查看详情</button>
+      <button class="action-btn secondary" bindtap="reassess">重新评估</button>
+      <button class="action-btn default" bindtap="goHome">返回首页</button>
+    </view>
+  </view>
+</view>

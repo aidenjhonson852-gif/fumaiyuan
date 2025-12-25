@@ -1,0 +1,43 @@
+<!-- pages/test/config-test.wxml -->
+<view class="container">
+  <view class="header">
+    <text class="title">配置文件加载测试</text>
+    <text class="subtitle">验证配置文件路径和加载状态</text>
+  </view>
+  
+  <view class="status-section">
+    <text class="status-label">配置文件状态：</text>
+    <text class="status-value {{configStatus === '加载成功' ? 'success' : 'error'}}">{{configStatus}}</text>
+  </view>
+  
+  <view class="info-section" wx:if="{{configStatus === '加载成功'}}">
+    <text class="info-label">✅ 配置文件加载成功！</text>
+    <text class="info-item">评估项数量：{{itemCount}}</text>
+    
+    <view class="items-section">
+      <text class="section-title">昏迷/植物状态评估项目：</text>
+      <view class="item-list">
+        <view class="item" wx:for="{{assessmentItems}}" wx:key="*this">
+          <text class="item-index">{{index + 1}}.</text>
+          <text class="item-name">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="error-section" wx:if="{{configStatus === '加载失败'}}">
+    <text class="error-title">❌ 配置文件加载失败</text>
+    <text class="error-message">错误信息：{{errorMessage}}</text>
+    <text class="error-tip">请检查控制台查看详细错误信息</text>
+  </view>
+  
+  <view class="action-section">
+    <button class="reload-btn" bindtap="reloadConfig">重新加载配置</button>
+  </view>
+  
+  <view class="debug-info">
+    <text class="debug-title">调试信息：</text>
+    <text class="debug-item">配置文件路径：../../../../config/consciousnessConfig</text>
+    <text class="debug-item">当前页面：pages/test/config-test</text>
+  </view>
+</view>

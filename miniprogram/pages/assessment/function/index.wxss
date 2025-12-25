@@ -1,0 +1,374 @@
+/* pages/assessment/function/index.wxss */
+.function-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40rpx 30rpx;
+}
+
+/* 价格显示区域 */
+.price-section {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin: 30rpx 0;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+}
+
+.price-title {
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.price-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.price-main, .price-final {
+  text-align: center;
+  flex: 1;
+}
+
+.price-label {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.price-value {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1890ff;
+}
+
+.price-value.final {
+  font-size: 40rpx;
+  color: #ff4d4f;
+}
+
+.mrs-level {
+  text-align: center;
+  font-size: 24rpx;
+  color: #666;
+  background: #f5f5f5;
+  padding: 10rpx 20rpx;
+  border-radius: 10rpx;
+}
+
+/* 头部 */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40rpx;
+  color: white;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  opacity: 0.8;
+}
+
+.back-btn .icon {
+  margin-right: 10rpx;
+  font-size: 32rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.consciousness-status {
+  font-size: 24rpx;
+  opacity: 0.8;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 10rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+/* 进度条 */
+.progress-section {
+  margin-bottom: 60rpx;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8rpx;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: white;
+  border-radius: 4rpx;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  text-align: center;
+  color: white;
+  font-size: 24rpx;
+}
+
+/* 评估内容 */
+.assessment-content {
+  background: white;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+}
+
+.current-item {
+  text-align: center;
+  margin-bottom: 60rpx;
+}
+
+.item-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.item-description {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 评分选项 */
+.score-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 40rpx;
+}
+
+.score-option {
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx 20rpx;
+  margin-bottom: 20rpx;
+  border-radius: 16rpx;
+  background: #f8f9fa;
+  transition: all 0.3s ease;
+}
+
+.score-option:active {
+  transform: scale(0.95);
+  background: #e3f2fd;
+}
+
+.score-circle {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: #1890ff;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+}
+
+.score-text {
+  font-size: 24rpx;
+  color: #666;
+  text-align: center;
+}
+
+/* 导航按钮 */
+.navigation-buttons {
+  display: flex;
+  gap: 20rpx;
+}
+
+.nav-btn {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  border: none;
+}
+
+.prev-btn {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.prev-btn[disabled] {
+  opacity: 0.5;
+}
+
+.skip-btn {
+  background: #fff3cd;
+  color: #856404;
+}
+
+/* 完成页面 */
+.completion-content {
+  background: white;
+  border-radius: 20rpx;
+  padding: 60rpx 40rpx;
+  text-align: center;
+}
+
+.completion-icon {
+  font-size: 100rpx;
+  margin-bottom: 30rpx;
+}
+
+.completion-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.completion-subtitle {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 40rpx;
+}
+
+.fdc-result {
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  padding: 40rpx;
+  border-radius: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.fdc-value {
+  font-size: 60rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.fdc-description {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+/* 评估统计 */
+.assessment-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 50rpx;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #1890ff;
+  margin-bottom: 10rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 操作按钮 */
+.completion-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.action-btn {
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  border: none;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+}
+
+.secondary-btn {
+  background: linear-gradient(135deg, #52c41a, #389e0d);
+  color: white;
+}
+
+.outline-btn {
+  background: white;
+  color: #1890ff;
+  border: 2rpx solid #1890ff;
+}
+
+/* 快速导航 */
+.quick-nav {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16rpx;
+  padding: 30rpx;
+}
+
+.nav-title {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.nav-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+  justify-content: center;
+}
+
+.nav-item {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.nav-item.active {
+  background: #1890ff;
+  color: white;
+}
+
+.nav-number {
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.nav-status {
+  font-size: 20rpx;
+  margin-top: 4rpx;
+}
+
+/* 按钮点击效果 */
+.action-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}

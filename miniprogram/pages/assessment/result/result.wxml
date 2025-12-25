@@ -1,0 +1,80 @@
+<view class="result-container">
+  <!-- 页面头部 -->
+  <view class="result-header">
+    <view class="result-title">脑卒中康复评估结果</view>
+    <view class="result-subtitle">评估ID: {{assessmentId}}</view>
+  </view>
+
+  <!-- 核心结果卡片 -->
+  <view class="result-card">
+    <view class="card-item">
+      <view class="item-label">MRS分级</view>
+      <view class="item-value {{mrsLevel.includes('6级') ? 'high-risk' : mrsLevel.includes('5级') ? 'medium-risk' : 'normal'}}">
+        {{mrsLevel}}
+      </view>
+    </view>
+    <view class="card-item">
+      <view class="item-label">基础价格</view>
+      <view class="item-value">¥{{basePrice.toLocaleString()}}</view>
+    </view>
+    <view class="card-item">
+      <view class="item-label">最终康复价格</view>
+      <view class="item-value price-highlight">¥{{totalPrice.toLocaleString()}}</view>
+    </view>
+  </view>
+
+  <!-- 功能评估结果详情 -->
+  <view class="section" wx:if="{{functionAssessmentResults}}">
+    <view class="section-title">功能评估结果详情</view>
+    <view class="function-results">
+      <view 
+        wx:for="{{functionAssessmentResults}}" 
+        wx:key="name" 
+        class="function-item"
+      >
+        <view class="function-name">{{item.name}}</view>
+        <view class="function-score">{{item.score}}</view>
+        <view class="function-level">{{item.level}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 系数分解区域 -->
+  <view class="section">
+    <view class="section-title">价格系数分解</view>
+    <view class="coefficient-list">
+      <view class="coefficient-item">FDC系数: {{fdcCoefficient}}</view>
+      <view class="coefficient-item">TDC系数: {{tdcCoefficient}}</view>
+      <view class="coefficient-item">CDC系数: {{cdcCoefficient}}</view>
+      <view class="coefficient-item">神经损伤系数: {{breakdown.neurologicalCoefficient}}</view>
+      <view class="coefficient-item">身体基础系数: {{breakdown.bodyBaseCoefficient}}</view>
+      <view class="coefficient-item">功能状态系数: {{breakdown.functionStateCoefficient}}</view>
+    </view>
+  </view>
+
+  <!-- 康复重点建议 -->
+  <view class="section">
+    <view class="section-title">康复重点建议</view>
+    <view class="section-content">
+      <block wx:for="{{rehabilitationAdvice.split('•')}}" wx:key="index" wx:if="{{index > 0}}">
+        <view class="advice-item">• {{item}}</view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 技师团队注意事项 -->
+  <view class="section">
+    <view class="section-title">技师团队注意事项</view>
+    <view class="section-content">
+      <block wx:for="{{technicianNotes.split('•')}}" wx:key="index" wx:if="{{index > 0}}">
+        <view class="note-item">• {{item}}</view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-group">
+    <view class="action-btn create-order" bindtap="createOrder">创建康复订单</view>
+    <view class="action-btn share-report" bindtap="shareReport">分享评估报告</view>
+  </view>
+</view>

@@ -1,0 +1,149 @@
+<!-- pages/patient-info/patient-info.wxml -->
+<view class="patient-info-container">
+  <view class="form-header">
+    <text class="title">患者信息收集</text>
+    <text class="subtitle">请填写患者的详细信息（必填）</text>
+  </view>
+  
+  <form bindsubmit="onSubmit">
+    <!-- 患者姓名 -->
+    <view class="form-item">
+      <text class="form-label">患者姓名</text>
+      <input 
+        class="form-input {{errors.name ? 'error' : ''}}"
+        name="name"
+        value="{{patientInfo.name}}"
+        placeholder="请输入患者姓名"
+        data-field="name"
+        bindinput="onInputChange"
+      />
+      <text wx:if="{{errors.name}}" class="error-text">{{errors.name}}</text>
+    </view>
+    
+    <!-- 性别选择 -->
+    <view class="form-item">
+      <text class="form-label">性别</text>
+      <picker 
+        class="form-picker {{errors.gender ? 'error' : ''}}"
+        mode="selector" 
+        range="{{['男', '女']}}" 
+        value="{{selectedGenderIndex}}"
+        bindchange="onGenderChange"
+        data-field="gender"
+      >
+        <view class="picker-view">{{patientInfo.gender || '请选择性别'}}</view>
+      </picker>
+    </view>
+    
+    <!-- 出生日期 -->
+    <view class="form-item">
+      <text class="form-label">出生日期</text>
+      <picker 
+        class="form-picker {{errors.birthDate ? 'error' : ''}}"
+        mode="date" 
+        value="{{patientInfo.birthDate}}"
+        start="1900-01-01"
+        end="{{patientInfo.assessmentDate}}"
+        bindchange="onDateChange"
+        data-field="birthDate"
+      >
+        <view class="picker-view">{{patientInfo.birthDate || '请选择出生日期'}}</view>
+      </picker>
+      <text wx:if="{{errors.birthDate}}" class="error-text">{{errors.birthDate}}</text>
+    </view>
+    
+    <!-- 卒中类型 -->
+    <view class="form-item">
+      <text class="form-label">卒中类型</text>
+      <picker 
+        class="form-picker {{errors.strokeType ? 'error' : ''}}"
+        mode="selector" 
+        range="{{strokeTypes}}" 
+        range-key="label"
+        value="{{selectedStrokeTypeIndex}}"
+        bindchange="onStrokeTypeChange"
+        data-field="strokeType"
+      >
+        <view class="picker-view">
+          {{strokeTypes[selectedStrokeTypeIndex].label || '请选择卒中类型'}}
+        </view>
+      </picker>
+      <text wx:if="{{errors.strokeType}}" class="error-text">{{errors.strokeType}}</text>
+    </view>
+    
+    <!-- 瘫痪范围 -->
+    <view class="form-item">
+      <text class="form-label">瘫痪范围</text>
+      <picker 
+        class="form-picker {{errors.paralysisRange ? 'error' : ''}}"
+        mode="selector" 
+        range="{{paralysisRanges}}" 
+        range-key="label"
+        value="{{selectedParalysisRangeIndex}}"
+        bindchange="onParalysisRangeChange"
+        data-field="paralysisRange"
+      >
+        <view class="picker-view">
+          {{paralysisRanges[selectedParalysisRangeIndex].label || '请选择瘫痪范围'}}
+        </view>
+      </picker>
+      <text wx:if="{{errors.paralysisRange}}" class="error-text">{{errors.paralysisRange}}</text>
+    </view>
+    
+    <!-- 发病日期 -->
+    <view class="form-item">
+      <text class="form-label">发病日期</text>
+      <picker 
+        class="form-picker {{errors.onsetDate ? 'error' : ''}}"
+        mode="date" 
+        value="{{patientInfo.onsetDate}}"
+        start="1900-01-01"
+        end="{{patientInfo.assessmentDate}}"
+        bindchange="onDateChange"
+        data-field="onsetDate"
+      >
+        <view class="picker-view">{{patientInfo.onsetDate || '请选择发病日期'}}</view>
+      </picker>
+      <text wx:if="{{errors.onsetDate}}" class="error-text">{{errors.onsetDate}}</text>
+    </view>
+    
+    <!-- 家庭支持情况 -->
+    <view class="form-item">
+      <text class="form-label">家庭支持情况</text>
+      <picker 
+        class="form-picker {{errors.familySupport ? 'error' : ''}}"
+        mode="selector" 
+        range="{{familySupports}}" 
+        range-key="label"
+        value="{{selectedFamilySupportIndex}}"
+        bindchange="onFamilySupportChange"
+        data-field="familySupport"
+      >
+        <view class="picker-view">
+          {{familySupports[selectedFamilySupportIndex].label || '请选择家庭支持情况'}}
+        </view>
+      </picker>
+      <text wx:if="{{errors.familySupport}}" class="error-text">{{errors.familySupport}}</text>
+    </view>
+    
+    <!-- 评估日期（只读） -->
+    <view class="form-item">
+      <text class="form-label">评估日期</text>
+      <view class="form-readonly">{{patientInfo.assessmentDate}}</view>
+      <text class="form-hint">系统自动生成</text>
+    </view>
+    
+    <!-- 提交按钮 -->
+    <view class="form-submit">
+      <button 
+        type="primary"
+        class="submit-button primary-button" 
+        form-type="submit"
+        hover-class="none"
+        bindtap="onSubmit"
+      >
+        <text class="btn-text">保存并继续</text>
+      </button>
+    </view>
+  </form>
+</view>

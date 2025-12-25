@@ -1,0 +1,6 @@
+<!-- 最简单的测试页面 -->
+<view class="container">
+  <view class="title">测试页面</view>
+  <view class="message">{{message}}</view>
+  <button bindtap="goBack">返回</button>
+</view>

@@ -1,0 +1,10 @@
+<!-- 简化版首页测试 -->
+<view class="container">
+  <view class="header">
+    <view class="title">脑卒中康复评估系统</view>
+  </view>
+  
+  <view class="content">
+    <button bindtap="startTest">开始测试</button>
+  </view>
+</view>

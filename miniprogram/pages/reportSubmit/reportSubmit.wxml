@@ -1,0 +1,119 @@
+<!-- miniprogram/pages/reportSubmit/reportSubmit.wxml -->
+
+<view class="page-container">
+    <!-- 头部 -->
+    <view class="header">
+        <view class="title">评估报告</view>
+        <view class="subtitle">脑卒中康复评估结果</view>
+    </view>
+    
+    <!-- 患者信息 -->
+    <view class="section patient-info">
+        <view class="section-title">患者信息</view>
+        <view class="info-grid">
+            <view class="info-item">
+                <text class="label">姓名：</text>
+                <text class="value">{{patientData.patientName || '未填写'}}</text>
+            </view>
+            <view class="info-item">
+                <text class="label">性别：</text>
+                <text class="value">{{patientData.gender || '未填写'}}</text>
+            </view>
+            <view class="info-item">
+                <text class="label">卒中类型：</text>
+                <text class="value">{{patientData.strokeType || '未填写'}}</text>
+            </view>
+            <view class="info-item">
+                <text class="label">瘫痪侧别：</text>
+                <text class="value">{{patientData.paralysisSide || '未填写'}}</text>
+            </view>
+            <view class="info-item">
+                <text class="label">意识状态：</text>
+                <text class="value">{{patientData.consciousnessType || '未填写'}}</text>
+            </view>
+        </view>
+    </view>
+    
+    <!-- 加载状态 -->
+    <view wx:if="{{loading}}" class="loading-section">
+        <view class="loading-content">
+            <view class="loading-icon"></view>
+            <text class="loading-text">正在生成评估报告...</text>
+            <text class="loading-desc">请稍候，系统正在按照Excel表格计算评估结果</text>
+        </view>
+    </view>
+    
+    <!-- 评估完成 -->
+    <view wx:if="{{!loading && !showResult}}" class="completion-section">
+        <view class="completion-content">
+            <view class="completion-icon">✅</view>
+            <text class="completion-title">评估完成</text>
+            <text class="completion-desc">患者信息已成功提交，详细评估报告正在生成中。</text>
+            <text class="completion-tip">请稍后查看完整报告</text>
+        </view>
+    </view>
+    
+    <!-- 报告结果 -->
+    <view wx:if="{{showResult && report}}" class="result-section">
+        <view class="result-card">
+            <view class="result-header">
+                <view class="success-icon"></view>
+                <text class="result-title">评估报告生成成功</text>
+            </view>
+            
+            <!-- 评估结果 -->
+            <view class="assessment-result">
+                <view class="result-item">
+                    <text class="result-label">MRS分级：</text>
+                    <text class="result-value">{{report.assessmentResult.mrsLevel}}</text>
+                </view>
+                <view class="result-item">
+                    <text class="result-label">功能状态系数：</text>
+                    <text class="result-value">{{report.assessmentResult.fdcCoefficient.toFixed(2)}}</text>
+                </view>
+                <view class="result-item">
+                    <text class="result-label">神经损伤系数：</text>
+                    <text class="result-value">{{report.assessmentResult.neuralCoefficient.toFixed(2)}}</text>
+                </view>
+                <view class="result-item">
+                    <text class="result-label">身体基础系数：</text>
+                    <text class="result-value">{{report.assessmentResult.basicCoefficient.toFixed(2)}}</text>
+                </view>
+                <view class="result-item">
+                    <text class="result-label">病龄系数：</text>
+                    <text class="result-value">{{report.assessmentResult.illnessCoefficient}}</text>
+                </view>
+                <view class="result-item">
+                    <text class="result-label">年龄与支持系数：</text>
+                    <text class="result-value">{{report.assessmentResult.ageSupportCoefficient.toFixed(2)}}</text>
+                </view>
+            </view>
+            
+            <!-- 价格信息 -->
+            <view class="price-display">
+                <view class="price-item">
+                    <text class="price-label">基础价格：</text>
+                    <text class="price-value">¥{{report.priceInfo.basePrice}}</text>
+                </view>
+                <view class="price-item">
+                    <text class="price-label">{{report.priceInfo.displayName}}：</text>
+                    <text class="price-value final-price">¥{{report.priceInfo.finalPrice}}</text>
+                </view>
+            </view>
+            
+            <!-- 计算步骤 -->
+            <view class="calculation-steps" wx:if="{{report.priceInfo.calculationSteps}}">
+                <view class="steps-title">价格计算明细（严格按Excel公式）：</view>
+                <view class="step-item" wx:for="{{report.priceInfo.calculationSteps}}" wx:key="*this">
+                    <text class="step-text">{{item}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+    
+    <!-- 操作按钮 -->
+    <view wx:if="{{showResult}}" class="action-buttons">
+        <button class="btn-primary" bindtap="viewFullReport">查看完整报告</button>
+        <button class="btn-secondary" bindtap="goHome">返回首页</button>
+    </view>
+</view>

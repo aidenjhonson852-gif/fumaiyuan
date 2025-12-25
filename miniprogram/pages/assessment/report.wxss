@@ -1,0 +1,607 @@
+/* 结果页面样式 */
+.container {
+  padding: 0;
+  background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+  min-height: 100vh;
+}
+
+/* 头部区域 */
+.header {
+  background: linear-gradient(135deg, #096dd9, #1890ff);
+  padding: 40rpx 30rpx 60rpx;
+  color: white;
+  border-bottom-left-radius: 40rpx;
+  border-bottom-right-radius: 40rpx;
+}
+
+.title-section {
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.title {
+  font-size: 44rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+.report-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 24rpx;
+  opacity: 0.8;
+  margin-top: 20rpx;
+}
+
+/* 卡片通用样式 */
+.card {
+  background: white;
+  margin: 30rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.card-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 患者卡片 */
+.patient-card .card-header {
+  border-bottom: none;
+}
+
+.patient-status {
+  display: flex;
+  align-items: center;
+}
+
+.status-tag {
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.status-tag.high {
+  background: #d9f7be;
+  color: #389e0d;
+}
+
+.status-tag.medium {
+  background: #fff1b8;
+  color: #d46b08;
+}
+
+.status-tag.low {
+  background: #ffccc7;
+  color: #cf1322;
+}
+
+.status-tag.very-low {
+  background: #ffa39e;
+  color: #a8071a;
+}
+
+.patient-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25rpx;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.info-value {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.info-value.highlight {
+  color: #1890ff;
+  font-weight: bold;
+}
+
+/* 潜力评估卡片 */
+.potential-card .card-header {
+  border-bottom: none;
+}
+
+.potential-score {
+  text-align: center;
+}
+
+.score-value {
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #1890ff;
+  line-height: 1;
+}
+
+.score-label {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-top: 5rpx;
+}
+
+/* 潜力进度条 */
+.potential-progress {
+  margin: 40rpx 0;
+}
+
+.progress-bar {
+  height: 30rpx;
+  background: #f0f0f0;
+  border-radius: 15rpx;
+  overflow: hidden;
+  margin-bottom: 15rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 15rpx;
+  transition: width 1.5s ease-in-out;
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 潜力等级信息 */
+.potential-level-info {
+  margin: 30rpx 0;
+}
+
+.level-item {
+  padding: 30rpx;
+  border-radius: 15rpx;
+  text-align: center;
+}
+
+.level-item.high {
+  background: #f6ffed;
+  border: 2rpx solid #b7eb8f;
+}
+
+.level-item.medium {
+  background: #fff7e6;
+  border: 2rpx solid #ffd591;
+}
+
+.level-item.low {
+  background: #fff2e8;
+  border: 2rpx solid #ffbb96;
+}
+
+.level-item.very-low {
+  background: #fff1f0;
+  border: 2rpx solid #ffa39e;
+}
+
+.level-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.level-item.high .level-title {
+  color: #52c41a;
+}
+
+.level-item.medium .level-title {
+  color: #fa8c16;
+}
+
+.level-item.low .level-title {
+  color: #ff7a45;
+}
+
+.level-item.very-low .level-title {
+  color: #ff4d4f;
+}
+
+.level-desc {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 潜力因子 */
+.potential-factors {
+  margin: 30rpx 0;
+}
+
+.factors-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.factor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.factor-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.factor-name {
+  font-size: 28rpx;
+  color: #333;
+  width: 200rpx;
+}
+
+.factor-bar {
+  flex: 1;
+  height: 20rpx;
+  background: #f0f0f0;
+  border-radius: 10rpx;
+  overflow: hidden;
+  margin: 0 20rpx;
+}
+
+.factor-value {
+  height: 100%;
+  background: #1890ff;
+  border-radius: 10rpx;
+}
+
+.factor-score {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #1890ff;
+  width: 100rpx;
+  text-align: right;
+}
+
+/* 康复建议 */
+.recommendation-section {
+  background: #f6ffed;
+  border: 1rpx solid #b7eb8f;
+  border-radius: 15rpx;
+  padding: 30rpx;
+  margin-top: 30rpx;
+}
+
+.recommendation-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #52c41a;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.recommendation-content {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* 价格卡片 */
+.price-card .card-header {
+  border-bottom: none;
+}
+
+.total-price {
+  text-align: right;
+}
+
+.price-unit {
+  font-size: 32rpx;
+  color: #ff4d4f;
+  margin-right: 5rpx;
+}
+
+.price-value {
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #ff4d4f;
+}
+
+/* 价格明细 */
+.price-breakdown {
+  margin: 30rpx 0;
+}
+
+.breakdown-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+  font-size: 26rpx;
+  color: #999;
+}
+
+.breakdown-col-name {
+  flex: 2;
+}
+
+.breakdown-col-amount {
+  flex: 1;
+  text-align: right;
+}
+
+.breakdown-items {
+  display: flex;
+  flex-direction: column;
+  gap: 25rpx;
+  margin-top: 25rpx;
+}
+
+.breakdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20rpx 0;
+  border-bottom: 1rpx dashed #f0f0f0;
+}
+
+.breakdown-item:last-child {
+  border-bottom: none;
+}
+
+.breakdown-item.total {
+  background: #f6ffed;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  border: 2rpx solid #b7eb8f;
+}
+
+.item-left {
+  flex: 2;
+}
+
+.item-right {
+  flex: 1;
+  text-align: right;
+}
+
+.item-name {
+  font-size: 30rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.item-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.item-amount {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.item-amount.negative {
+  color: #52c41a;
+}
+
+.item-amount.total {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #ff4d4f;
+}
+
+/* 优惠说明 */
+.discount-notes {
+  background: #fff7e6;
+  border: 1rpx solid #ffd591;
+  border-radius: 15rpx;
+  padding: 25rpx;
+  margin-top: 30rpx;
+}
+
+.notes-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #fa8c16;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.notes-list text {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+.notes-list text:before {
+  content: "• ";
+  color: #fa8c16;
+  margin-right: 10rpx;
+}
+
+/* 支付卡片 */
+.payment-card {
+  margin-top: 20rpx;
+}
+
+.payment-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.payment-method {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.method-icon {
+  width: 60rpx;
+  height: 60rpx;
+}
+
+.method-text {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.payment-amount {
+  text-align: right;
+}
+
+.amount-label {
+  font-size: 26rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 5rpx;
+}
+
+.amount-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #ff4d4f;
+}
+
+/* 操作按钮区域 */
+.action-section {
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.primary-btn, .secondary-btn, .outline-btn, .help-btn {
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  height: 100rpx;
+  line-height: 100rpx;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+}
+
+.secondary-btn {
+  background: linear-gradient(135deg, #52c41a, #389e0d);
+  color: white;
+}
+
+.outline-btn {
+  background: white;
+  color: #1890ff;
+  border: 2rpx solid #1890ff;
+}
+
+.help-btn {
+  background: #f6ffed;
+  color: #52c41a;
+  border: 2rpx solid #b7eb8f;
+}
+
+/* 底部说明 */
+.footer-notes {
+  margin: 30rpx;
+  padding: 30rpx;
+  background: #f0f9ff;
+  border-radius: 16rpx;
+  border: 1rpx solid #91d5ff;
+}
+
+.note-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #1890ff;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.note-item {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 10rpx;
+  line-height: 1.6;
+}
+
+.note-item:before {
+  content: "• ";
+  color: #1890ff;
+  margin-right: 10rpx;
+}
+
+/* 响应式调整 */
+@media (max-width: 750rpx) {
+  .header {
+    padding: 30rpx 20rpx 50rpx;
+  }
+  
+  .card {
+    margin: 20rpx;
+    padding: 25rpx;
+  }
+  
+  .patient-info-grid {
+    grid-template-columns: 1fr;
+    gap: 20rpx;
+  }
+  
+  .price-value {
+    font-size: 44rpx;
+  }
+  
+  .factor-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10rpx;
+  }
+  
+  .factor-bar {
+    width: 100%;
+    margin: 10rpx 0;
+  }
+}

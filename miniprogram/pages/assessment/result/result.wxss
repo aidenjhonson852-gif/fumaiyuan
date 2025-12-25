@@ -1,0 +1,195 @@
+/* 页面容器 */
+.result-container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+/* 头部样式 */
+.result-header {
+  text-align: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #eee;
+}
+.result-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+.result-subtitle {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 核心结果卡片 */
+.result-card {
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+.card-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+.card-item:last-child {
+  border-bottom: none;
+}
+.item-label {
+  font-size: 28rpx;
+  color: #666;
+  width: 35%;
+}
+.item-value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  width: 65%;
+  text-align: right;
+}
+.price-highlight {
+  color: #07c160;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+.high-risk {
+  color: #e64340;
+}
+.medium-risk {
+  color: #ff9f1a;
+}
+
+/* 通用区块样式 */
+.section {
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+}
+.section-title::before {
+  content: '';
+  width: 8rpx;
+  height: 28rpx;
+  background-color: #07c160;
+  border-radius: 4rpx;
+  margin-right: 12rpx;
+}
+.section-content {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.8;
+}
+
+/* 系数列表 */
+.coefficient-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.coefficient-item {
+  background-color: #f8fff9;
+  color: #07c160;
+  padding: 14rpx 20rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+}
+
+/* 建议/注意事项列表 */
+.advice-item, .note-item {
+  margin-bottom: 16rpx;
+  padding-left: 12rpx;
+  position: relative;
+}
+.advice-item::before, .note-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14rpx;
+  width: 4rpx;
+  height: 4rpx;
+  background-color: #07c160;
+  border-radius: 50%;
+}
+
+/* 功能评估结果样式 */
+.function-results {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.function-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25rpx 20rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  border-left: 6rpx solid #07c160;
+}
+
+.function-name {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  flex: 1;
+}
+
+.function-score {
+  font-size: 26rpx;
+  color: #07c160;
+  font-weight: bold;
+  margin: 0 20rpx;
+  min-width: 80rpx;
+  text-align: center;
+}
+
+.function-level {
+  font-size: 24rpx;
+  color: #666;
+  background: rgba(7, 193, 96, 0.1);
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  min-width: 120rpx;
+  text-align: center;
+}
+
+/* 操作按钮组 */
+.action-group {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 40rpx;
+}
+.action-btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+.create-order {
+  background: linear-gradient(135deg, #07c160, #05a048);
+  color: white;
+}
+.share-report {
+  background-color: white;
+  color: #07c160;
+  border: 2rpx solid #07c160;
+}

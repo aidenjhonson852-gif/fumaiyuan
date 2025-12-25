@@ -1,0 +1,100 @@
+<!--pages/assessment/consciousness/index.wxml-->
+<view class="consciousness-container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">
+      <text class="icon">←</text>
+      <text>返回</text>
+    </view>
+    <view class="title">意识状态评估</view>
+    <view class="help-btn" bindtap="showInstructions">
+      <text class="icon">?</text>
+    </view>
+  </view>
+
+  <!-- 说明文字 -->
+  <view class="instruction-section">
+    <view class="instruction-title">请选择患者的意识状态</view>
+    <view class="instruction-desc">
+      意识状态将决定评估项目和计算权重，请根据患者实际情况准确选择
+    </view>
+  </view>
+
+  <!-- 意识状态选项 -->
+  <view class="options-section">
+    <view class="option-item {{selectedConsciousness === item.id ? 'selected' : ''}} {{isAnimating ? 'animating' : ''}}"
+          wx:for="{{consciousnessOptions}}"
+          wx:key="id"
+          bindtap="selectConsciousness"
+          data-id="{{item.id}}">
+      
+      <!-- 选项图标 -->
+      <view class="option-icon" style="background-color: {{item.color}}20;">
+        <text class="icon-emoji">{{item.icon}}</text>
+      </view>
+      
+      <!-- 选项内容 -->
+      <view class="option-content">
+        <view class="option-name">{{item.name}}</view>
+        <view class="option-desc">{{item.desc}}</view>
+        <view class="option-info">
+          <text class="assessment-count">评估项目: {{item.assessmentItems}}项</text>
+          <view class="option-indicator {{selectedConsciousness === item.id ? 'active' : ''}}">
+            <view class="indicator-dot"></view>
+            <text class="indicator-text">{{selectedConsciousness === item.id ? '已选择' : '点击选择'}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 选中标记 -->
+      <view class="selected-mark" wx:if="{{selectedConsciousness === item.id}}">
+        <text class="check-icon">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮区域 -->
+  <view class="action-section">
+    <!-- 重置按钮 -->
+    <button class="reset-btn" bindtap="resetSelection" wx:if="{{selectedConsciousness}}">
+      重新选择
+    </button>
+    
+    <!-- 开始评估按钮 -->
+    <button class="primary-btn {{selectedConsciousness ? 'enabled' : 'disabled'}}"
+            bindtap="goToAssessment">
+      {{selectedConsciousness ? '开始功能评估' : '请先选择意识状态'}}
+    </button>
+    
+    <!-- 提示信息 -->
+    <view class="tip-section" wx:if="{{!selectedConsciousness}}">
+      <view class="tip-icon">💡</view>
+      <view class="tip-text">
+        请仔细观察患者的意识状态，选择最符合的选项
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部说明 -->
+  <view class="footer-section">
+    <view class="footer-title">评估项目说明</view>
+    <view class="footer-content">
+      <view class="footer-item">
+        <text class="footer-label">清醒状态:</text>
+        <text class="footer-value">14项全面评估</text>
+      </view>
+      <view class="footer-item">
+        <text class="footer-label">模糊状态:</text>
+        <text class="footer-value">14项权重调整</text>
+      </view>
+      <view class="footer-item">
+        <text class="footer-label">微意识状态:</text>
+        <text class="footer-value">14项权重大调整</text>
+      </view>
+      <view class="footer-item">
+        <text class="footer-label">昏迷状态:</text>
+        <text class="footer-value">6项基础功能评估</text>
+      </view>
+    </view>
+  </view>
+</view>

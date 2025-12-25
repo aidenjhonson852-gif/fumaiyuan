@@ -1,0 +1,299 @@
+/* 页面容器 */
+.assessment-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40rpx 20rpx;
+  box-sizing: border-box;
+}
+
+
+
+/* 进度指示器 */
+.progress-container {
+  background: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+
+
+.progress-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+
+.progress-bar {
+  height: 12rpx;
+  background: #e0e0e0;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #07c160, #05a048);
+}
+
+
+.progress-text {
+  font-size: 28rpx;
+  color: #666;
+  text-align: center;
+  margin-top: 15rpx;
+}
+
+
+
+/* 表单区域 */
+.form-section {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #07c160;
+}
+
+
+.section-number {
+  width: 44rpx;
+  height: 44rpx;
+  background: #07c160;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  margin-right: 20rpx;
+}
+
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+
+
+/* 表单项目 */
+.form-item {
+  margin-bottom: 40rpx;
+}
+
+
+.form-label {
+  font-size: 30rpx;
+  color: #333;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+
+.form-label .required {
+  color: #e64340;
+  margin-right: 8rpx;
+}
+
+
+
+/* 输入框/选择器样式 */
+input, .picker-container, .date-input {
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  padding: 24rpx 30rpx;
+  background: #fafafa;
+  font-size: 28rpx;
+  color: #333;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+
+
+/* 患者姓名输入框特殊样式 */
+.patient-name-input {
+  padding: 24rpx 30rpx;
+  font-size: 28rpx;
+  line-height: 1.4;
+  min-height: 80rpx;
+}
+
+
+.picker-placeholder {
+  color: #999;
+}
+
+
+.picker-arrow {
+  position: absolute;
+  right: 30rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  font-size: 24rpx;
+}
+
+
+
+/* 单选按钮 */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+
+.radio-item {
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  padding: 24rpx 30rpx;
+  background: #fafafa;
+  display: flex;
+  align-items: center;
+}
+
+
+.radio-item.selected {
+  border-color: #07c160;
+  background: #f8fff9;
+}
+
+
+.radio-circle {
+  width: 36rpx;
+  height: 36rpx;
+  border: 2rpx solid #ccc;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.radio-circle.selected {
+  border-color: #07c160;
+  background: #07c160;
+}
+
+
+.radio-circle.selected::after {
+  content: '';
+  width: 18rpx;
+  height: 18rpx;
+  background: white;
+  border-radius: 50%;
+}
+
+
+.radio-text {
+  font-size: 28rpx;
+  color: #333;
+  flex: 1;
+}
+
+
+
+/* 按钮样式 - 使用全局按钮样式 */
+.form-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 50rpx;
+}
+
+.nav-btn {
+  padding: 20rpx 40rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 50rpx;
+  border: none;
+  margin: 0;
+}
+
+.nav-btn.next {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+}
+
+.nav-btn.prev {
+  background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+  color: white;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+}
+
+.nav-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.15);
+}
+
+/* 提交按钮容器 */
+.submit-btn-container {
+  margin-top: 60rpx;
+  text-align: center;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+  font-size: 36rpx;
+  font-weight: bold;
+  height: 100rpx;
+  line-height: 100rpx;
+  border-radius: 50rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+  border: none;
+  display: block;
+  width: 100%;
+  transition: all 0.3s ease;
+  margin: 0 0 20rpx 0;
+}
+
+.submit-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.15);
+}
+
+.submit-tip {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 20rpx;
+  text-align: center;
+  line-height: 1.5;
+}
+
+
+
+/* 错误提示样式优化 */
+.wx-toast {
+  max-width: 80% !important;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  line-height: 1.4;
+}
+
+
+
+.wx-toast__content {
+  font-size: 28rpx;
+  padding: 20rpx;
+}
+

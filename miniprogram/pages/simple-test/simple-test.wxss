@@ -1,0 +1,17 @@
+/* 最简单的测试页面样式 */
+.container {
+  padding: 40rpx;
+  text-align: center;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.message {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 40rpx;
+}

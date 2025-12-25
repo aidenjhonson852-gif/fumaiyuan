@@ -1,0 +1,100 @@
+<!--pages/assessment/assessment.wxml-->
+<view class="assessment-container">
+  <!-- 说明页面 -->
+  <view wx:if="{{showInstructions}}" class="instructions">
+    <view class="header">
+      <view class="status-badge">
+        <text>{{consciousness}}</text>
+      </view>
+      <text class="title">康复功能评估</text>
+      <view class="assessment-info">
+        <text>包含 {{itemCount}} 项功能评估</text>
+        <text>请根据患者实际情况选择</text>
+      </view>
+    </view>
+    
+    <view class="instruction-content">
+      <text>本次评估基于临床医学标准，通过选择具体症状描述来评估患者功能状态。</text>
+      <text>请根据患者的实际情况，选择每项功能中最符合的描述。</text>
+      
+      <view class="assessment-guidelines">
+        <text class="guideline-title">评估指导：</text>
+        <text>• 请仔细观察患者的实际表现</text>
+        <text>• 选择最符合患者当前状态的描述</text>
+        <text>• 如有不确定，可咨询专业医师</text>
+        <text>• 评估结果将用于制定个性化康复方案</text>
+      </view>
+      
+      <view class="item-list">
+        <text>评估项目包括：</text>
+        <view wx:for="{{assessmentItems}}" wx:key="key" class="item">
+          <text>{{index + 1}}. {{item.name}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <button class="start-button" bindtap="startAssessment">开始评估</button>
+  </view>
+
+  <!-- 评估页面 -->
+  <view class="assessment-page" wx:else>
+    <!-- 方案三：美化版进度条 -->
+    <view class="progress-container">
+      <view class="progress-labels">
+        <text class="current-step">第{{currentIndex + 1}}步</text>
+        <text class="total-steps">共{{assessmentItems.length}}项评估</text>
+      </view>
+      
+      <view class="step-indicator-bar">
+        <text class="step-text">第{{currentIndex + 1}}步 / 共{{assessmentItems.length}}步</text>
+      </view>
+    </view>
+    
+    <!-- 当前评估项 -->
+    <view class="current-assessment" wx:if="{{currentIndex < assessmentItems.length}}">
+      <view class="assessment-header">
+        <view class="assessment-title">
+          {{currentItem.name}}
+        </view>
+        <view class="assessment-category">
+          {{currentItem.category}}
+        </view>
+        <!-- 注意：不显示权重 -->
+      </view>
+      
+      <!-- 症状描述选择 -->
+      <view class="assessment-options">
+        <view class="option-title">请选择最符合患者的症状描述：</view>
+        
+        <radio-group class="radio-group" bindchange="handleOptionSelect">
+          <label wx:for="{{currentItem.options}}" wx:key="value" class="radio-label">
+            <radio value="{{item.value}}" checked="{{selectedOptions[currentItem.key] == item.value}}" />
+            <text class="option-text">{{item.text}}</text>
+          </label>
+        </radio-group>
+      </view>
+      
+      <!-- 导航按钮 -->
+      <view class="navigation" wx:if="{{currentIndex < assessmentItems.length - 1}}">
+        <button class="nav-btn prev-btn" bindtap="prevItem" disabled="{{currentIndex === 0}}">上一项</button>
+        <button class="nav-btn next-btn" bindtap="nextItem">下一项</button>
+      </view>
+      
+      <!-- 提交按钮 -->
+      <view class="navigation" wx:else>
+        <button class="nav-btn prev-btn" bindtap="prevItem" disabled="{{currentIndex === 0}}">上一项</button>
+        <button class="submit-btn" bindtap="submitAssessment">提交评估</button>
+      </view>
+    </view>
+    
+    <!-- 完成评估 -->
+    <view class="completion-section" wx:else>
+      <view class="completion-icon">✅</view>
+      <view class="completion-title">评估完成</view>
+      <view class="completion-text">
+        已完成所有{{assessmentItems.length}}项功能评估
+      </view>
+      <button class="submit-button" bindtap="submitAssessment">提交评估结果</button>
+    </view>
+  </view>
+</view>

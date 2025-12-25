@@ -1,0 +1,107 @@
+<!-- 定价结果页面 - 反工程优化版 -->
+<view class="pricing-result-page">
+  
+  <!-- 顶部承诺区域 -->
+  <view class="commitment-section">
+    <view class="commitment-header">
+      <text class="commitment-title">我们的服务承诺</text>
+      <text class="commitment-subtitle">康复效果看得见，费用透明有保障</text>
+    </view>
+    
+    <view class="commitment-grid">
+      <view class="commitment-item">
+        <view class="commitment-icon">✅</view>
+        <text class="commitment-name">见效付费</text>
+        <text class="commitment-desc">效果达标才付款</text>
+      </view>
+      
+      <view class="commitment-item">
+        <view class="commitment-icon">⚖️</view>
+        <text class="commitment-name">公证监管</text>
+        <text class="commitment-desc">第三方全程监督</text>
+      </view>
+      
+      <view class="commitment-item">
+        <view class="commitment-icon">🏥</view>
+        <text class="commitment-name">专业评估</text>
+        <text class="commitment-desc">国际标准定级</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 主价格展示 -->
+  <view class="price-main-section">
+    <view class="price-card">
+      <text class="price-title">最终康复服务总价</text>
+      <text class="price-amount">¥{{result.finalPriceFormatted}}</text>
+      <view class="price-badges">
+        <text class="price-badge">精确计算</text>
+        <text class="price-badge">公证认证</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 康复系数与MRS级别并排显示 -->
+  <view class="coefficient-mrs-container">
+    <!-- 康复功能系数卡片（左侧） -->
+    <view class="info-card green-card">
+      <text class="info-card-title">康复功能系数</text>
+      <view class="info-card-content">
+        <text class="coefficient-value">{{result.fdcCoefficient}}</text>
+        <text class="coefficient-label">功能依赖系数</text>
+      </view>
+    </view>
+    
+    <!-- MRS级别卡片（右侧） -->
+    <view class="info-card blue-card">
+      <text class="info-card-title">MRS级别</text>
+      <view class="info-card-content">
+        <text class="mrs-value">{{result.mrsLevel}}</text>
+        <text class="mrs-label">改良Rankin量表</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 详细系数（可展开） -->
+  <view class="detailed-coefficients">
+    <view class="detail-header" bindtap="toggleDetails">
+      <text class="detail-title">详细系数分析</text>
+      <text class="detail-toggle">{{showDetails ? '收起' : '展开'}}</text>
+    </view>
+    
+    <view class="detail-content" wx:if="{{showDetails}}">
+      <view class="detail-row">
+        <text class="detail-label">时间依赖系数</text>
+        <text class="detail-value">{{result.tdcCoefficient}}</text>
+      </view>
+      
+      <view class="detail-row">
+        <text class="detail-label">功能损伤系数</text>
+        <text class="detail-value">{{result.fdcCoefficient}}</text>
+      </view>
+      
+      <view class="detail-row">
+        <text class="detail-label">并发症系数</text>
+        <text class="detail-value">{{result.cdcCoefficient || 1.0}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn-primary" bindtap="generateReport">
+      <text class="btn-icon">📄</text>
+      <text class="btn-text">生成评估报告</text>
+    </button>
+    
+    <button class="btn-secondary" bindtap="queryReports">
+      <text class="btn-icon">📋</text>
+      <text class="btn-text">查询历史报告</text>
+    </button>
+    
+    <view class="return-action" bindtap="returnToHome">
+      <text class="return-text">返回首页重新评估</text>
+      <text class="return-arrow">→</text>
+    </view>
+  </view>
+</view>

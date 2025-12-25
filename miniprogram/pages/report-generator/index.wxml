@@ -1,0 +1,15 @@
+<view style="padding: 100rpx; background: red; color: white; font-size: 60rpx;">
+  如果你能看到这个红色背景和白色文字，说明页面更新了！
+</view>
+
+<view style="padding: 50rpx; background: blue; color: yellow; font-size: 40rpx; margin: 20rpx;">
+  当前时间：{{currentTime}}
+</view>
+
+<button bindtap="testClick" style="padding: 30rpx; background: green; color: white; font-size: 40rpx; margin: 20rpx;">
+  点击测试按钮
+</button>
+
+<view wx:if="{{clicked}}" style="padding: 50rpx; background: orange; color: black; font-size: 40rpx; margin: 20rpx;">
+  🎉 按钮被点击了！时间：{{clickTime}}
+</view>

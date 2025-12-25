@@ -1,0 +1,393 @@
+<view class="assessment-container">
+  <!-- 进度条 -->
+  <view class="progress-container">
+    <view class="progress-title">脑卒中康复评估</view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="{{'width:' + progressPercent + '%'}}"></view>
+    </view>
+    <view class="progress-text">第{{currentStep}}/{{totalSteps}}步（{{progressPercent}}%）</view>
+  </view>
+
+  <!-- 第一步：患者信息确认 -->
+  <view class="form-section" wx:if="{{currentStep === 1}}">
+    <view class="section-header">
+      <view class="section-number">1</view>
+      <view class="section-title">患者信息确认</view>
+    </view>
+    
+    <!-- 患者信息展示 -->
+    <view class="patient-info-summary">
+      <view class="info-item">
+        <text class="info-label">患者姓名：</text>
+        <text class="info-value">{{patientInfo.name || '未填写'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">性别：</text>
+        <text class="info-value">{{patientInfo.gender || '未填写'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">年龄：</text>
+        <text class="info-value">{{patientInfo.age || '未填写'}}岁</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">卒中类型：</text>
+        <text class="info-value">{{patientInfo.strokeType || '未填写'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">瘫痪侧别：</text>
+        <text class="info-value">{{patientInfo.paralysisSide || '未填写'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">发病时间：</text>
+        <text class="info-value">{{patientInfo.onsetDate || '未填写'}}</text>
+      </view>
+    </view>
+    
+    <view class="form-tip">
+      <text class="tip-icon">💡</text>
+      <text class="tip-text">请确认患者信息无误，如有需要可返回修改</text>
+    </view>
+  </view>
+
+  <!-- 第二步：意识状态 -->
+  <view class="form-section" wx:if="{{currentStep === 2}}">
+    <view class="section-header">
+      <view class="section-number">2</view>
+      <view class="section-title">意识状态判定</view>
+    </view>
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>意识状态</view>
+      <view class="radio-group">
+        <block wx:for="{{options.consciousnessOptions}}" wx:key="index">
+          <view class="radio-item {{consciousness === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="consciousness" data-value="{{item.value}}">
+            <view class="radio-circle {{consciousness === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 第三步：神经损伤维度 -->
+  <view class="form-section" wx:if="{{currentStep === 3}}">
+    <view class="section-header">
+      <view class="section-number">3</view>
+      <view class="section-title">神经损伤维度</view>
+    </view>
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>卒中类型与部位</view>
+      <view class="radio-group">
+        <block wx:for="{{options.strokeTypeAndLocationOptions}}" wx:key="index">
+          <view class="radio-item {{strokeTypeAndLocation === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="strokeTypeAndLocation" data-value="{{item.value}}">
+            <view class="radio-circle {{strokeTypeAndLocation === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>病灶范围与数量</view>
+      <view class="radio-group">
+        <block wx:for="{{options.lesionRangeOptions}}" wx:key="index">
+          <view class="radio-item {{lesionRange === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="lesionRange" data-value="{{item.value}}">
+            <view class="radio-circle {{lesionRange === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>急性期并发症</view>
+      <view class="radio-group">
+        <block wx:for="{{options.acuteComplicationOptions}}" wx:key="index">
+          <view class="radio-item {{acuteComplication === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="acuteComplication" data-value="{{item.value}}">
+            <view class="radio-circle {{acuteComplication === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>复发与累积损伤</view>
+      <view class="radio-group">
+        <block wx:for="{{options.recurrenceOptions}}" wx:key="index">
+          <view class="radio-item {{recurrence === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="recurrence" data-value="{{item.value}}">
+            <view class="radio-circle {{recurrence === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 第四步：身体基础维度 -->
+  <view class="form-section" wx:if="{{currentStep === 4}}">
+    <view class="section-header">
+      <view class="section-number">4</view>
+      <view class="section-title">身体基础维度</view>
+    </view>
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>基础病控制</view>
+      <view class="radio-group">
+        <block wx:for="{{options.diseaseControlOptions}}" wx:key="index">
+          <view class="radio-item {{diseaseControl === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="diseaseControl" data-value="{{item.value}}">
+            <view class="radio-circle {{diseaseControl === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>营养与代谢</view>
+      <view class="radio-group">
+        <block wx:for="{{options.nutritionOptions}}" wx:key="index">
+          <view class="radio-item {{nutrition === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="nutrition" data-value="{{item.value}}">
+            <view class="radio-circle {{nutrition === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>情绪与动机</view>
+      <view class="radio-group">
+        <block wx:for="{{options.emotionOptions}}" wx:key="index">
+          <view class="radio-item {{emotion === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="emotion" data-value="{{item.value}}">
+            <view class="radio-circle {{emotion === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>生命体征</view>
+      <view class="radio-group">
+        <block wx:for="{{options.vitalSignsOptions}}" wx:key="index">
+          <view class="radio-item {{vitalSigns === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="vitalSigns" data-value="{{item.value}}">
+            <view class="radio-circle {{vitalSigns === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 第五步：功能状态维度 -->
+  <view class="form-section" wx:if="{{currentStep === 5}}">
+    <view class="section-header">
+      <view class="section-number">5</view>
+      <view class="section-title">功能状态维度</view>
+    </view>
+    <!-- 说话能力 -->
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>说话能力</view>
+      <view class="radio-group">
+        <block wx:for="{{options.speakingAbilityOptions}}" wx:key="index">
+          <view class="radio-item {{speakingAbility === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="speakingAbility" data-value="{{item.value}}">
+            <view class="radio-circle {{speakingAbility === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    <!-- 听懂能力 -->
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>听懂能力</view>
+      <view class="radio-group">
+        <block wx:for="{{options.understandingAbilityOptions}}" wx:key="index">
+          <view class="radio-item {{understandingAbility === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="understandingAbility" data-value="{{item.value}}">
+            <view class="radio-circle {{understandingAbility === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    <!-- 认知功能 -->
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>认知功能</view>
+      <view class="radio-group">
+        <block wx:for="{{options.cognitiveFunctionOptions}}" wx:key="index">
+          <view class="radio-item {{cognitiveFunction === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="cognitiveFunction" data-value="{{item.value}}">
+            <view class="radio-circle {{cognitiveFunction === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    <!-- 上肢近端能力 -->
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>上肢近端能力</view>
+      <view class="radio-group">
+        <block wx:for="{{options.upperLimbFunctionOptions}}" wx:key="index">
+          <view class="radio-item {{upperLimbFunction === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="upperLimbFunction" data-value="{{item.value}}">
+            <view class="radio-circle {{upperLimbFunction === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    <!-- 手部精细功能 -->
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>手部精细功能</view>
+      <view class="radio-group">
+        <block wx:for="{{options.handFunctionOptions}}" wx:key="index">
+          <view class="radio-item {{handFunction === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="handFunction" data-value="{{item.value}}">
+            <view class="radio-circle {{handFunction === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    <!-- 躯干控制 -->
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>躯干控制</view>
+      <view class="radio-group">
+        <block wx:for="{{options.trunkControlOptions}}" wx:key="index">
+          <view class="radio-item {{trunkControl === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="trunkControl" data-value="{{item.value}}">
+            <view class="radio-circle {{trunkControl === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    <!-- 站立平衡 -->
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>站立平衡</view>
+      <view class="radio-group">
+        <block wx:for="{{options.standingBalanceOptions}}" wx:key="index">
+          <view class="radio-item {{standingBalance === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="standingBalance" data-value="{{item.value}}">
+            <view class="radio-circle {{standingBalance === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    <!-- 行走能力 -->
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>行走能力</view>
+      <view class="radio-group">
+        <block wx:for="{{options.walkingAbilityOptions}}" wx:key="index">
+          <view class="radio-item {{walkingAbility === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="walkingAbility" data-value="{{item.value}}">
+            <view class="radio-circle {{walkingAbility === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    <!-- 肢体感觉 -->
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>肢体感觉</view>
+      <view class="radio-group">
+        <block wx:for="{{options.limbSensationOptions}}" wx:key="index">
+          <view class="radio-item {{limbSensation === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="limbSensation" data-value="{{item.value}}">
+            <view class="radio-circle {{limbSensation === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    <!-- 吞咽安全 -->
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>吞咽安全</view>
+      <view class="radio-group">
+        <block wx:for="{{options.swallowingSafetyOptions}}" wx:key="index">
+          <view class="radio-item {{swallowingSafety === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="swallowingSafety" data-value="{{item.value}}">
+            <view class="radio-circle {{swallowingSafety === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    <!-- 面部功能 -->
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>面部功能</view>
+      <view class="radio-group">
+        <block wx:for="{{options.facialFunctionOptions}}" wx:key="index">
+          <view class="radio-item {{facialFunction === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="facialFunction" data-value="{{item.value}}">
+            <view class="radio-circle {{facialFunction === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    <!-- 转移能力 -->
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>转移能力</view>
+      <view class="radio-group">
+        <block wx:for="{{options.transferAbilityOptions}}" wx:key="index">
+          <view class="radio-item {{transferAbility === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="transferAbility" data-value="{{item.value}}">
+            <view class="radio-circle {{transferAbility === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    <!-- 二便控制 -->
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>二便控制</view>
+      <view class="radio-group">
+        <block wx:for="{{options.continenceOptions}}" wx:key="index">
+          <view class="radio-item {{continence === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="continence" data-value="{{item.value}}">
+            <view class="radio-circle {{continence === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+    <!-- 自理能力 -->
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>自理能力</view>
+      <view class="radio-group">
+        <block wx:for="{{options.selfCareOptions}}" wx:key="index">
+          <view class="radio-item {{selfCare === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="selfCare" data-value="{{item.value}}">
+            <view class="radio-circle {{selfCare === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 第六步：病龄与支持 -->
+  <view class="form-section" wx:if="{{currentStep === 6}}">
+    <view class="section-header">
+      <view class="section-number">6</view>
+      <view class="section-title">病龄与家庭支持</view>
+    </view>
+    <view class="form-item">
+      <view class="form-label"><text class="required">*</text>家庭支持</view>
+      <view class="radio-group">
+        <block wx:for="{{options.familySupportOptions}}" wx:key="index">
+          <view class="radio-item {{familySupport === item.value && 'selected' || ''}}" bindtap="onRadioChange" data-field="familySupport" data-value="{{item.value}}">
+            <view class="radio-circle {{familySupport === item.value && 'selected' || ''}}"></view>
+            <text class="radio-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导航按钮 -->
+  <view class="form-navigation">
+    <view class="nav-btn prev" bindtap="goToPrevStep" wx:if="{{currentStep > 1}}">上一步</view>
+    <view class="nav-btn next" bindtap="goToNextStep" wx:if="{{currentStep < 6}}">下一步</view>
+  </view>
+
+  <!-- 提交按钮（最后一步显示） -->
+  <view class="submit-btn-container" wx:if="{{currentStep === 6}}">
+    <view class="submit-btn" bindtap="onSubmit">
+      {{loading ? '计算中...' : '提交评估报告并计算价格'}}
+    </view>
+    <view class="submit-tip">点击提交后，系统将自动生成康复评估报告和价格</view>
+    
+    <!-- 导航到报告生成器 -->
+    <view class="nav-section">
+      <view class="nav-btn" bindtap="navigateToReportGenerator">
+        <text class="nav-icon">📋</text>
+        <text class="nav-text">卒中评估报告生成器</text>
+        <text class="nav-arrow">→</text>
+      </view>
+      <view class="nav-tip">使用简化的评估工具快速生成专业报告</view>
+    </view>
+  </view>
+</view>

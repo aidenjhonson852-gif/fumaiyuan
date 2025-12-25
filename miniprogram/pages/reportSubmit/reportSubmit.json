@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "评估报告",
+  "navigationBarBackgroundColor": "#2563eb",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#f8fafc",
+  "enablePullDownRefresh": false,
+  "onReachBottomDistance": 50
+}

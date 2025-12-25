@@ -1,0 +1,141 @@
+<!-- 报告页面 - 完整版 -->
+<view class="report-page">
+  
+  <!-- 加载状态 -->
+  <view class="loading-section" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载报告中...</text>
+  </view>
+  
+  <!-- 错误状态 -->
+  <view class="error-section" wx:elif="{{error}}">
+    <text class="error-icon">❌</text>
+    <text class="error-title">报告加载失败</text>
+    <text class="error-message">{{error}}</text>
+    <button class="btn-primary" bindtap="returnHome">返回首页</button>
+  </view>
+  
+  <!-- 报告内容 -->
+  <view class="report-content" wx:else>
+    
+    <!-- 报告头部 -->
+    <view class="report-header">
+      <text class="report-title">脑卒中康复评估报告</text>
+      <text class="report-subtitle">专业评估 · 精准定价 · 公证监管</text>
+      <text class="report-id">报告编号：{{report.reportId}}</text>
+      <text class="report-time">生成时间：{{report.generateTime}}</text>
+    </view>
+    
+    <!-- 患者信息 -->
+    <view class="section-card">
+      <text class="section-title">👤 患者基本信息</text>
+      <view class="info-grid">
+        <view class="info-item">
+          <text class="info-label">姓名</text>
+          <text class="info-value">{{report.patientName}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">性别</text>
+          <text class="info-value">{{report.gender}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">年龄</text>
+          <text class="info-value">{{report.age}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">意识状态</text>
+          <text class="info-value">{{report.consciousness}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 诊断信息 -->
+    <view class="section-card">
+      <text class="section-title">🏥 诊断信息</text>
+      <view class="info-grid">
+        <view class="info-item">
+          <text class="info-label">卒中类型</text>
+          <text class="info-value">{{report.strokeType}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">瘫痪范围</text>
+          <text class="info-value">{{report.paralysisRange}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 定价结果 -->
+    <view class="section-card price-section">
+      <text class="section-title">💰 定价结果</text>
+      
+      <view class="price-display">
+        <text class="price-label">最终康复服务总价</text>
+        <text class="price-amount">{{report.finalPrice}}</text>
+        <view class="price-badges">
+          <text class="price-badge">精确计算</text>
+          <text class="price-badge">公证监管</text>
+        </view>
+      </view>
+      
+      <view class="price-details">
+        <view class="detail-row">
+          <text class="detail-label">MRS分级</text>
+          <text class="detail-value">{{report.mrsLevel}}</text>
+        </view>
+        
+        <view class="detail-row">
+          <text class="detail-label">功能依赖系数</text>
+          <text class="detail-value">{{report.fdcCoefficient}}</text>
+        </view>
+        
+        <view class="detail-row">
+          <text class="detail-label">时间依赖系数</text>
+          <text class="detail-value">{{report.tdcCoefficient}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 服务承诺 -->
+    <view class="section-card commitment-section">
+      <text class="section-title">✅ 服务承诺</text>
+      <view class="commitment-list">
+        <view class="commitment-item">
+          <text class="commitment-icon">💰</text>
+          <view class="commitment-content">
+            <text class="commitment-title">见效付费</text>
+            <text class="commitment-desc">康复效果达标再付款，无效果不收费</text>
+          </view>
+        </view>
+        
+        <view class="commitment-item">
+          <text class="commitment-icon">⚖️</text>
+          <view class="commitment-content">
+            <text class="commitment-title">公证监管</text>
+            <text class="commitment-desc">第三方公证机构全程监督服务</text>
+          </view>
+        </view>
+        
+        <view class="commitment-item">
+          <text class="commitment-icon">🏥</text>
+          <view class="commitment-content">
+            <text class="commitment-title">专业评估</text>
+            <text class="commitment-desc">国际MRS分级标准</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 操作按钮 -->
+    <view class="action-section">
+      <button class="btn-primary" bindtap="reEvaluate">重新评估</button>
+      <button class="btn-secondary" open-type="share">分享报告</button>
+      <button class="btn-return" bindtap="returnHome">返回首页</button>
+    </view>
+    
+    <!-- 报告脚注 -->
+    <view class="report-footer">
+      <text class="footer-text">© 2025 脑卒中康复评估系统</text>
+      <text class="footer-text">本报告仅作评估参考，具体服务以实际协议为准</text>
+    </view>
+  </view>
+</view>

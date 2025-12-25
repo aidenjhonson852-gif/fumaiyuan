@@ -1,0 +1,112 @@
+<!-- 报告列表页面 - 优化版 -->
+<view class="report-list-page">
+  <!-- 导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-title">评估报告</view>
+    <view class="nav-subtitle">共{{reportCount}}份报告</view>
+  </view>
+
+  <!-- 内容区域 -->
+  <scroll-view class="content" scroll-y refresher-enabled refresher-triggered="{{refreshing}}" bindrefresherrefresh="onRefresh">
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{reportList.length === 0}}">
+      <view class="empty-icon">
+        <text class="iconfont">📄</text>
+      </view>
+      <view class="empty-text">
+        <text class="empty-title">无评估报告</text>
+        <text class="empty-desc">完成一次评估后，报告将显示在这里</text>
+      </view>
+      <button class="empty-btn" bindtap="startNewAssessment">
+        <text class="iconfont">➕</text>
+        <text>开始新的评估</text>
+      </button>
+    </view>
+
+    <!-- 报告列表 -->
+    <view class="report-list" wx:else>
+      <view 
+        class="report-card" 
+        wx:for="{{reportList}}" 
+        wx:key="id" 
+        bindtap="viewReportDetail"
+        data-id="{{item.id}}"
+      >
+        <!-- 报告头部 -->
+        <view class="report-header">
+          <view class="report-title">
+            <text class="patient-name">{{item.patientName}}</text>
+            <text class="report-date">{{item.assessmentDateFormatted || item.assessmentDate}}</text>
+          </view>
+          <view class="report-status">
+            <view class="price-tag">¥{{item.finalPriceFormatted || item.finalPrice}}</view>
+            <view class="grade-badge grade-{{item.mrsLevel || '2级'}}">
+              {{item.mrsGradeDisplay || item.mrsGrade || item.mrsLevel}}
+            </view>
+          </view>
+        </view>
+
+        <!-- 报告信息 -->
+        <view class="report-info">
+          <view class="info-row">
+            <view class="info-item">
+              <text class="iconfont">👤</text>
+              <text class="info-text">{{item.gender}}</text>
+            </view>
+            <view class="info-item">
+              <text class="iconfont">🎂</text>
+              <text class="info-text">{{item.age}}岁</text>
+            </view>
+            <view class="info-item">
+              <text class="iconfont">🧠</text>
+              <text class="info-text">{{item.strokeType}}</text>
+            </view>
+          </view>
+          <view class="info-row">
+            <view class="info-item">
+              <text class="iconfont">🦵</text>
+              <text class="info-text">{{item.paralysisRange}}</text>
+            </view>
+            <view class="info-item">
+              <text class="iconfont">💡</text>
+              <text class="info-text">{{item.consciousnessState}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="report-actions">
+          <button class="action-btn" bindtap="shareReport" data-id="{{item.id}}">
+            <text class="iconfont">📤</text>
+            <text>分享</text>
+          </button>
+          <button class="action-btn" bindtap="exportReport" data-id="{{item.id}}">
+            <text class="iconfont">📥</text>
+            <text>导出</text>
+          </button>
+          <button class="action-btn delete" bindtap="deleteReport" data-id="{{item.id}}">
+            <text class="iconfont">🗑️</text>
+            <text>删除</text>
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </scroll-view>
+
+  <!-- 底部导航 -->
+  <view class="tab-bar">
+    <view class="tab-item" bindtap="goToHome">
+      <text class="iconfont">🏠</text>
+      <text class="tab-text">首页</text>
+    </view>
+    <view class="tab-item active">
+      <text class="iconfont">📋</text>
+      <text class="tab-text">报告</text>
+    </view>
+  </view>
+</view>

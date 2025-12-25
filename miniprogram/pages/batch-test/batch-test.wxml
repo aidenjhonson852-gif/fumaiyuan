@@ -1,0 +1,75 @@
+<!--pages/batch-test/batch-test.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">定价系统一致性验证测试</text>
+    <text class="subtitle">20组全面测试用例</text>
+  </view>
+
+  <view class="control-panel">
+    <button class="start-btn" bindtap="startBatchTest" disabled="{{isTesting}}">
+      {{isTesting ? '测试中...' : '开始批量测试'}}
+    </button>
+    
+    <view class="progress-area" wx:if="{{isTesting}}">
+      <view class="progress-info">
+        <text>进度: {{currentTest}}/{{totalTests}}</text>
+        <text>{{progress}}%</text>
+      </view>
+      <progress class="progress-bar" percent="{{progress}}" show-info></progress>
+    </view>
+  </view>
+
+  <view class="results-section">
+    <view class="section-header">
+      <text class="section-title">测试结果</text>
+      <button class="export-btn" bindtap="exportResults" size="mini" wx:if="{{testResults.length > 0}}">
+        导出结果
+      </button>
+    </view>
+
+    <view class="summary" wx:if="{{testResults.length > 0}}">
+      <text class="summary-text">
+        通过: {{successCount}}/{{testResults.length}} 
+        ({{successRate}}%)
+      </text>
+    </view>
+
+    <scroll-view class="results-list" scroll-y>
+      <view class="result-item" wx:for="{{testResults}}" wx:key="id" bindtap="viewDetail" data-index="{{index}}">
+        <view class="result-header">
+          <text class="test-id">{{item.id}}</text>
+          <view class="status-badge {{item.status}}">
+            <text>{{item.status === 'success' ? '✅' : item.status === 'failed' ? '❌' : '⚠️'}}</text>
+            <text>{{item.status === 'success' ? '通过' : item.status === 'failed' ? '失败' : '错误'}}</text>
+          </view>
+        </view>
+        
+        <text class="test-desc">{{item.description}}</text>
+        
+        <view class="result-details">
+          <view class="detail-row">
+            <text class="label">价格:</text>
+            <text class="value {{item.priceMatch ? 'match' : 'mismatch'}}">
+              预期: {{item.expectedPrice}} | 实际: {{item.actualPrice}}
+            </text>
+          </view>
+          
+          <view class="detail-row">
+            <text class="label">分级:</text>
+            <text class="value {{item.levelMatch ? 'match' : 'mismatch'}}">
+              预期: {{item.expectedLevel}} | 实际: {{item.actualLevel}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="instructions">
+    <text class="instruction-title">测试说明</text>
+    <text class="instruction-item">• 点击"开始批量测试"运行20组测试用例</text>
+    <text class="instruction-item">• 测试完成后可导出详细报告</text>
+    <text class="instruction-item">• 点击单个测试结果查看详细信息</text>
+    <text class="instruction-item">• 通过率需达到95%以上为合格</text>
+  </view>
+</view>

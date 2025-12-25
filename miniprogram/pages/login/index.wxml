@@ -1,0 +1,53 @@
+<view class="container">
+  <view class="login-card">
+    <view class="logo-section">
+      <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+      <text class="app-title">脑卒中康复管理平台</text>
+      <text class="app-subtitle">科学评估 · 透明定价 · 专业康复</text>
+    </view>
+    
+    <view class="login-form">
+      <button class="wx-login-btn" open-type="getUserInfo" bindgetuserinfo="onGetUserInfo">
+        <image class="wx-icon" src="/images/wechat-icon.png"></image>
+        <text>微信一键登录</text>
+      </button>
+      
+      <view class="or-divider">
+        <view class="divider-line"></view>
+        <text class="or-text">或</text>
+        <view class="divider-line"></view>
+      </view>
+      
+      <button class="guest-btn" bindtap="onGuestLogin">
+        游客体验（无需登录）
+      </button>
+    </view>
+    
+    <view class="agreement">
+      <text>登录即代表同意</text>
+      <text class="link" bindtap="viewAgreement">《用户协议》</text>
+      <text>和</text>
+      <text class="link" bindtap="viewPrivacy">《隐私政策》</text>
+    </view>
+    
+    <view class="features">
+      <text class="features-title">平台特色：</text>
+      <view class="feature-item">
+        <text class="feature-icon">🔒</text>
+        <text class="feature-text">数据加密存储，保护隐私</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">📊</text>
+        <text class="feature-text">科学评估康复潜力</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">💰</text>
+        <text class="feature-text">透明定价，无隐形费用</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">👨‍⚕️</text>
+        <text class="feature-text">专业康复方案制定</text>
+      </view>
+    </view>
+  </view>
+</view>

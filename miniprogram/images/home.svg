@@ -1,0 +1,61 @@
+<svg width="81" height="81" viewBox="0 0 81 81" xmlns="http://www.w3.org/2000/svg">
+    <!-- 背景圆角 -->
+    <rect width="81" height="81" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+    
+    <!-- 装饰性渐变背景 -->
+    <defs>
+        <linearGradient id="homeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#dbeafe;stop-opacity:0.3"/>
+            <stop offset="100%" style="stop-color:#2563eb;stop-opacity:0.1"/>
+        </linearGradient>
+    </defs>
+    
+    <!-- 渐变背景层 -->
+    <rect x="8" y="8" width="65" height="65" rx="8" fill="url(#homeGradient)"/>
+    
+    <!-- 主房屋图标 -->
+    <g transform="translate(40.5, 40.5)">
+        <!-- 屋顶 -->
+        <path d="M -22 5 L 0 -17 L 22 5 Z" 
+              fill="#2563eb" 
+              stroke="#2563eb" 
+              stroke-width="2" 
+              stroke-linejoin="round"/>
+        
+        <!-- 房体 -->
+        <rect x="-18" y="5" width="36" height="28" rx="2" 
+              fill="#2563eb" 
+              stroke="#2563eb" 
+              stroke-width="2"/>
+        
+        <!-- 门 -->
+        <rect x="-6" y="15" width="12" height="18" rx="1" 
+              fill="#ffffff"/>
+        
+        <!-- 门把手 -->
+        <circle cx="4" cy="24" r="1.5" fill="#2563eb"/>
+        
+        <!-- 窗户 -->
+        <rect x="-14" y="10" width="8" height="8" rx="1" 
+              fill="#f59e0b"/>
+        <rect x="6" y="10" width="8" height="8" rx="1" 
+              fill="#f59e0b"/>
+        
+        <!-- 窗户十字分割 -->
+        <path d="M -10 14 L -6 14 M -8 12 L -8 16" 
+              stroke="#ffffff" stroke-width="1"/>
+        <path d="M 10 14 L 14 14 M 12 12 L 12 16" 
+              stroke="#ffffff" stroke-width="1"/>
+        
+        <!-- 烟囱 -->
+        <rect x="12" y="-8" width="6" height="12" rx="1" 
+              fill="#f59e0b"/>
+        
+        <!-- 烟雾效果 -->
+        <circle cx="15" cy="-10" r="2" fill="#6b7280" opacity="0.6"/>
+        <circle cx="16" cy="-14" r="1.5" fill="#6b7280" opacity="0.4"/>
+    </g>
+    
+    <!-- 装饰性光晕效果 -->
+    
+</svg>

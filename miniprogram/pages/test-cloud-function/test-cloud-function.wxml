@@ -1,0 +1,25 @@
+<!--pages/test-cloud-function/test-cloud-function.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">云函数测试页面</text>
+  </view>
+  
+  <view class="button-group">
+    <button class="test-btn" bindtap="testCloudFunction">测试云函数连接</button>
+    <button class="test-btn" bindtap="testPricing">测试定价计算</button>
+  </view>
+  
+  <view class="result-area">
+    <text class="result-label">测试结果：</text>
+    <scroll-view class="result-content" scroll-y>
+      <text>{{testResult}}</text>
+    </scroll-view>
+  </view>
+  
+  <view class="instructions">
+    <text class="instruction-title">使用说明：</text>
+    <text class="instruction-item">1. 点击"测试云函数连接"验证基础连接</text>
+    <text class="instruction-item">2. 点击"测试定价计算"验证实际功能</text>
+    <text class="instruction-item">3. 查看下方测试结果确认状态</text>
+  </view>
+</view>

@@ -1,0 +1,236 @@
+<!-- miniprogram/pages/assessment/report.wxml -->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="header">
+    <view class="title-section">
+      <text class="title">康复方案报告</text>
+      <text class="subtitle">基于科学评估的个性化方案</text>
+    </view>
+    <view class="report-meta">
+      <text class="report-id">报告ID: {{assessmentId}}</text>
+      <text class="report-time">{{reportTime}}</text>
+    </view>
+  </view>
+
+  <!-- 患者信息卡片 -->
+  <view class="card patient-card">
+    <view class="card-header">
+      <text class="card-title">👤 患者信息</text>
+      <view class="patient-status">
+        <text class="status-tag {{potentialLevel}}">{{potentialText}}</text>
+      </view>
+    </view>
+    
+    <view class="patient-info-grid">
+      <view class="info-item">
+        <text class="info-label">姓名</text>
+        <text class="info-value">{{patientInfo.patientName}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">年龄</text>
+        <text class="info-value">{{patientInfo.age}}岁</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">性别</text>
+        <text class="info-value">{{patientInfo.gender}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">MRS等级</text>
+        <text class="info-value highlight">{{mrsLevel}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">康复阶段</text>
+        <text class="info-value">{{patientInfo.rehabStage}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">康复周期</text>
+        <text class="info-value highlight">{{rehabMonths}}个月</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 康复潜力评估 -->
+  <view class="card potential-card">
+    <view class="card-header">
+      <text class="card-title">📊 康复潜力评估</text>
+      <view class="potential-score">
+        <text class="score-value">{{recoveryPotential.score}}</text>
+        <text class="score-label">/100分</text>
+      </view>
+    </view>
+    
+    <!-- 潜力评分条 -->
+    <view class="potential-progress">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{recoveryPotential.score}}%; background: {{potentialColor}};"></view>
+      </view>
+      <view class="progress-labels">
+        <text>低潜力</text>
+        <text>中等潜力</text>
+        <text>高潜力</text>
+      </view>
+    </view>
+    
+    <!-- 潜力等级说明 -->
+    <view class="potential-level-info">
+      <view class="level-item {{potentialLevel}}">
+        <text class="level-title">潜力等级：{{recoveryPotential.level}}</text>
+        <text class="level-desc">{{recoveryPotential.difficulty}}</text>
+      </view>
+    </view>
+    
+    <!-- 详细评估因子 -->
+    <view class="potential-factors">
+      <text class="factors-title">评估因子：</text>
+      <view class="factor-list">
+        <view class="factor-item">
+          <text class="factor-name">MRS基础分数</text>
+          <view class="factor-bar">
+            <view class="factor-value" style="width: {{recoveryPotential.factors.mrsScore}}%;"></view>
+          </view>
+          <text class="factor-score">{{recoveryPotential.factors.mrsScore}}分</text>
+        </view>
+        <view class="factor-item">
+          <text class="factor-name">年龄调整</text>
+          <text class="factor-score">{{factorPercentages.agePercent}}</text>
+        </view>
+        <view class="factor-item">
+          <text class="factor-name">性别调整</text>
+          <text class="factor-score">{{factorPercentages.genderPercent}}</text>
+        </view>
+        <view class="factor-item">
+          <text class="factor-name">康复阶段调整</text>
+          <text class="factor-score">{{factorPercentages.stagePercent}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 康复建议 -->
+    <view class="recommendation-section">
+      <text class="recommendation-title">🏥 康复建议：</text>
+      <view class="recommendation-content">
+        <text>{{recoveryPotential.recommendation}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 价格明细 -->
+  <view class="card price-card">
+    <view class="card-header">
+      <text class="card-title">💰 费用明细</text>
+      <view class="total-price">
+        <text class="price-unit">¥</text>
+        <text class="price-value">{{details.finalPriceYuan}}</text>
+      </view>
+    </view>
+    
+    <!-- 价格构成 -->
+    <view class="price-breakdown">
+      <view class="breakdown-header">
+        <text class="breakdown-col-name">项目</text>
+        <text class="breakdown-col-amount">金额</text>
+      </view>
+      
+      <view class="breakdown-items">
+        <!-- 基础费用 -->
+        <view class="breakdown-item base">
+          <view class="item-left">
+            <text class="item-name">基础康复费用</text>
+            <text class="item-desc">{{description}}</text>
+          </view>
+          <view class="item-right">
+            <text class="item-amount">¥{{details.basePriceYuan}}</text>
+          </view>
+        </view>
+        
+        <!-- 长期康复折扣 -->
+        <view wx:if="{{details.periodDiscount.discountAmount > 0}}" class="breakdown-item discount">
+          <view class="item-left">
+            <text class="item-name">长期康复折扣</text>
+            <text class="item-desc">{{rehabMonths}}个月合同，{{periodDiscountRateText}}优惠</text>
+          </view>
+          <view class="item-right">
+            <text class="item-amount negative">-¥{{periodDiscountAmountText}}</text>
+          </view>
+        </view>
+        
+        <!-- 支付方式优惠 -->
+        <view wx:if="{{details.paymentDiscount.discountAmount > 0}}" class="breakdown-item discount">
+          <view class="item-left">
+            <text class="item-name">支付方式优惠</text>
+            <text class="item-desc">{{details.paymentDiscount.method}}支付，{{paymentDiscountRateText}}优惠</text>
+          </view>
+          <view class="item-right">
+            <text class="item-amount negative">-¥{{paymentDiscountAmountText}}</text>
+          </view>
+        </view>
+        
+        <!-- 康复难度调整 -->
+        <view wx:if="{{details.recoveryPotentialAdjustment.adjustmentAmount !== 0}}" 
+              class="breakdown-item {{details.recoveryPotentialAdjustment.adjustmentAmount > 0 ? 'increase' : 'discount'}}">
+          <view class="item-left">
+            <text class="item-name">康复难度调整</text>
+            <text class="item-desc">根据康复潜力评估{{details.recoveryPotentialAdjustment.adjustmentAmount > 0 ? '增加' : '减少'}}费用</text>
+          </view>
+          <view class="item-right">
+            <text class="item-amount {{details.recoveryPotentialAdjustment.adjustmentAmount > 0 ? '' : 'negative'}}">
+              {{details.recoveryPotentialAdjustment.adjustmentAmount > 0 ? '+' : '-'}}¥{{adjustmentAmountText}}
+            </text>
+          </view>
+        </view>
+        
+        <!-- 代金券优惠 -->
+        <view wx:if="{{details.voucherDiscount.amount > 0}}" class="breakdown-item discount">
+          <view class="item-left">
+            <text class="item-name">代金券优惠</text>
+            <text class="item-desc">优惠码: {{voucherInfo.code}}</text>
+          </view>
+          <view class="item-right">
+            <text class="item-amount negative">-¥{{details.voucherDiscount.voucherDiscountYuan}}</text>
+          </view>
+        </view>
+        
+        <!-- 个性化方案制定 -->
+        <view wx:if="{{details.additionalServiceFee > 0}}" class="breakdown-item additional">
+          <view class="item-left">
+            <text class="item-name">个性化方案制定</text>
+            <text class="item-desc">专家制定个性化康复方案</text>
+          </view>
+          <view class="item-right">
+            <text class="item-amount">+¥{{details.additionalServiceFeeYuan}}</text>
+          </view>
+        </view>
+        
+        <!-- 总计 -->
+        <view class="breakdown-item total">
+          <view class="item-left">
+            <text class="item-name">总计费用</text>
+            <text class="item-desc">含税，{{getPaymentMethodText(paymentMethod)}}支付</text>
+          </view>
+          <view class="item-right">
+            <text class="item-amount total">¥{{details.finalPriceYuan}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-section">
+    <button class="primary-btn" bindtap="saveReport">
+      <text>📄 保存方案报告</text>
+    </button>
+    
+    <button class="secondary-btn" bindtap="shareReport">
+      <text>📤 分享康复方案</text>
+    </button>
+    
+    <button class="outline-btn" bindtap="startNewAssessment">
+      <text>🔄 开始新的评估</text>
+    </button>
+    
+    <button class="help-btn" bindtap="contactService">
+      <text>📞 联系康复顾问</text>
+    </button>
+  </view>
+</view>

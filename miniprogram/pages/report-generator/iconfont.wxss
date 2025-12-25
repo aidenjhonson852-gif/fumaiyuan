@@ -1,0 +1,18 @@
+/* 图标字体样式 - 使用微信小程序内置图标 */
+.icon-stethoscope::before { content: "🩺"; }
+.icon-brain::before { content: "🧠"; }
+.icon-search::before { content: "🔍"; }
+.icon-warning::before { content: "⚠️"; }
+.icon-history::before { content: "📋"; }
+.icon-file-medical::before { content: "📄"; }
+.icon-refresh::before { content: "🔄"; }
+.icon-clipboard-list::before { content: "📋"; }
+
+/* 图标基础样式 */
+.iconfont {
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  line-height: 1;
+}

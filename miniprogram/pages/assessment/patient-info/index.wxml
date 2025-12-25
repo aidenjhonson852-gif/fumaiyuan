@@ -1,0 +1,53 @@
+<!--pages/assessment/patient-info/index.wxml-->
+<view class="page-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="page-title">患者基本信息</view>
+    <view class="page-subtitle">请填写患者的基本信息，以便进行精准评估</view>
+  </view>
+
+  <!-- 表单区域 -->
+  <view class="form-container">
+    <!-- 患者姓名 -->
+    <view class="form-group">
+      <view class="form-label"><text class="required">*</text>患者姓名</view>
+      <input class="form-input" value="{{patientInfo.name}}" placeholder="请输入患者姓名" 
+             bindinput="onInputChange" data-field="name" />
+    </view>
+
+    <!-- 年龄 -->
+    <view class="form-group">
+      <view class="form-label"><text class="required">*</text>年龄</view>
+      <input class="form-input" type="number" value="{{patientInfo.age}}" 
+             placeholder="请输入年龄" bindinput="onInputChange" data-field="age" />
+    </view>
+
+    <!-- 病程（月） -->
+    <view class="form-group">
+      <view class="form-label"><text class="required">*</text>病程（月）</view>
+      <input class="form-input" type="number" value="{{patientInfo.illnessDuration}}" 
+             placeholder="请输入病程月数" bindinput="onInputChange" data-field="illnessDuration" />
+    </view>
+
+    <!-- 家庭支持情况 -->
+    <view class="form-group">
+      <view class="form-label"><text class="required">*</text>家庭支持情况</view>
+      <picker class="form-picker" range="{{familySupportOptions}}" value="{{patientInfo.familySupportIndex}}" bindchange="onFamilySupportChange">
+        <view class="picker-text">{{patientInfo.familySupport || '请选择家庭支持情况'}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn-secondary" bindtap="onCancel">取消</button>
+    <button class="btn-primary" bindtap="onSubmit" disabled="{{!isFormValid}}">
+      开始功能评估
+    </button>
+  </view>
+
+  <!-- 表单验证提示 -->
+  <view class="validation-tip" wx:if="{{!isFormValid}}">
+    请填写所有必填信息
+  </view>
+</view>

@@ -1,0 +1,77 @@
+<!-- priceValidation页面模板 -->
+<view class="container">
+  <!-- 页面头部 -->
+  <view class="header">
+    <view class="header-title">价格验证</view>
+    <view class="header-subtitle">验证价格计算的准确性和合理性</view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading">
+    <view class="loading-spinner"></view>
+    <text>正在加载价格数据...</text>
+  </view>
+
+  <!-- 价格数据展示 -->
+  <view wx:if="{{priceData && !isLoading}}" class="price-section">
+    <view class="section-title">价格信息</view>
+    <view class="price-card">
+      <view class="price-row">
+        <text class="price-label">基础价格：</text>
+        <text class="price-value">¥{{priceData.basePrice}}</text>
+      </view>
+      <view class="price-row">
+        <text class="price-label">折扣金额：</text>
+        <text class="price-value discount">-¥{{priceData.discount}}</text>
+      </view>
+      <view class="price-row total">
+        <text class="price-label">最终价格：</text>
+        <text class="price-value total">¥{{priceData.finalPrice}}</text>
+      </view>
+    </view>
+
+    <!-- 服务项目 -->
+    <view class="services-section">
+      <view class="section-title">服务项目</view>
+      <view class="service-list">
+        <view wx:for="{{priceData.items}}" wx:key="index" class="service-item">
+          <text class="service-name">{{item.name}}</text>
+          <text class="service-price">¥{{item.price}}</text>
+          <view class="status-badge {{item.valid ? 'valid' : 'invalid'}}">
+            {{item.valid ? '有效' : '无效'}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 验证结果 -->
+  <view wx:if="{{validationResults.length > 0}}" class="validation-section">
+    <view class="section-title">验证结果</view>
+    <view class="validation-list">
+      <view wx:for="{{validationResults}}" wx:key="index" class="validation-item {{item.valid ? 'valid' : 'invalid'}}">
+        <view class="validation-header">
+          <text class="validation-type">{{item.type}}</text>
+          <view class="status-badge {{item.valid ? 'valid' : 'invalid'}}">
+            {{item.status}}
+          </view>
+        </view>
+        <text class="validation-message">{{item.message}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn btn-secondary" bindtap="revalidate">重新验证</button>
+    <button class="btn btn-primary" bindtap="exportReport">导出报告</button>
+    <button class="btn btn-back" bindtap="goBack">返回</button>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!priceData && !isLoading}}" class="empty-state">
+    <view class="empty-icon">📊</view>
+    <text class="empty-text">暂无价格数据</text>
+    <button class="btn btn-primary" bindtap="loadPriceData">加载数据</button>
+  </view>
+</view>

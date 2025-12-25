@@ -1,0 +1,3883 @@
+/* pages/assessment/index/index.wxss */
+
+/* 页面容器 */
+.assessment-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 进度指示器 */
+.progress-container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10rpx);
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.progress-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background-color: #e0e0e0;
+  border-radius: 6rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  border-radius: 6rpx;
+  transition: width 0.3s ease;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.progress-text {
+  font-size: 28rpx;
+  color: #666;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 表单部分 */
+.form-section {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10rpx);
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #667eea;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.section-number {
+  width: 50rpx;
+  height: 50rpx;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-right: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.3);
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.section-subtitle {
+  font-size: 26rpx;
+  color: #666;
+  margin-top: 6rpx;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 表单项目 */
+.form-item {
+  margin-bottom: 30rpx;
+  position: relative;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.form-label {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.form-label .required {
+  color: #e64340;
+  margin-right: 8rpx;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.form-label .hint {
+  font-size: 24rpx;
+  color: #999;
+  font-weight: normal;
+  margin-left: 10rpx;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 输入框样式 */
+.text-input {
+  border: 2rpx solid #e0e0e0;
+  border-radius: 16rpx;
+  padding: 24rpx 30rpx;
+  background-color: #fafafa;
+  font-size: 28rpx;
+  color: #333;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 88rpx;
+  line-height: 1.4;
+  transition: all 0.3s ease;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.text-input:focus {
+  border-color: #667eea;
+  background-color: #f8f9ff;
+  box-shadow: 0 0 0 4rpx rgba(102, 126, 234, 0.1);
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.text-input::placeholder {
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* Picker样式 */
+.picker-container {
+  border: 2rpx solid #e0e0e0;
+  border-radius: 16rpx;
+  padding: 24rpx 30rpx;
+  background-color: #fafafa;
+  position: relative;
+  transition: all 0.3s ease;
+  min-height: 88rpx;
+  display: flex;
+  align-items: center;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.picker-container.active {
+  border-color: #667eea;
+  background-color: #f8f9ff;
+  box-shadow: 0 0 0 4rpx rgba(102, 126, 234, 0.1);
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.picker-value {
+  font-size: 28rpx;
+  color: #333;
+  flex: 1;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.picker-placeholder {
+  font-size: 28rpx;
+  color: #999;
+  flex: 1;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.picker-arrow {
+  color: #999;
+  font-size: 24rpx;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 单选按钮组 */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.radio-item {
+  border: 2rpx solid #e0e0e0;
+  border-radius: 16rpx;
+  padding: 24rpx 30rpx;
+  background-color: #fafafa;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.radio-item.selected {
+  border-color: #667eea;
+  background-color: #f8f9ff;
+  box-shadow: 0 0 0 4rpx rgba(102, 126, 234, 0.1);
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.radio-content {
+  display: flex;
+  align-items: center;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.radio-circle {
+  width: 40rpx;
+  height: 40rpx;
+  border: 2rpx solid #ccc;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.radio-circle.selected {
+  border-color: #667eea;
+  background-color: #667eea;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.radio-circle.selected::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20rpx;
+  height: 20rpx;
+  background-color: white;
+  border-radius: 50%;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.radio-text {
+  font-size: 28rpx;
+  color: #333;
+  flex: 1;
+  line-height: 1.4;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 信息框样式 */
+.info-box {
+  background: linear-gradient(135deg, #f8f9ff, #e8ecff);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  border: 1rpx solid rgba(102, 126, 234, 0.2);
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  margin-right: 15rpx;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #667eea;
+  font-weight: bold;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.info-placeholder {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 表单导航 */
+.form-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40rpx;
+  padding-top: 30rpx;
+  border-top: 2rpx solid rgba(255, 255, 255, 0.2);
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.nav-btn {
+  padding: 20rpx 40rpx;
+  border-radius: 50rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  min-width: 160rpx;
+  backdrop-filter: blur(10rpx);
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.nav-btn.prev {
+  background: rgba(255, 255, 255, 0.9);
+  color: #666;
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.nav-btn.prev:active {
+  background: rgba(255, 255, 255, 1);
+  transform: translateY(2rpx);
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.nav-btn.next {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  box-shadow: 0 8rpx 20rpx rgba(102, 126, 234, 0.3);
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.nav-btn.next:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 10rpx rgba(102, 126, 234, 0.3);
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.nav-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 功能评估区域 */
+.function-assessment-section {
+  background: white;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.function-header {
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.function-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.function-subtitle {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.function-status {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40rpx;
+  padding: 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.status-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.status-label {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.status-value {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1890ff;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.function-btn {
+  width: 100%;
+  height: 88rpx;
+  background: linear-gradient(135deg, #52c41a, #389e0d);
+  color: white;
+  border: none;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.function-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 提交区域 */
+.submit-section {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin: 30rpx 0 50rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10rpx);
+  text-align: center;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.submit-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.submit-hint {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 30rpx;
+  line-height: 1.5;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  font-size: 32rpx;
+  font-weight: bold;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  margin-top: 20rpx;
+  box-shadow: 0 8rpx 20rpx rgba(102, 126, 234, 0.3);
+  transition: all 0.3s ease;
+  width: 100%;
+  border: none;
+  outline: none;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.submit-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 10rpx rgba(102, 126, 234, 0.3);
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.submit-btn.loading {
+  opacity: 0.8;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 重置按钮 */
+.reset-btn {
+  background: rgba(255, 255, 255, 0.9);
+  color: #666;
+  font-size: 28rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 40rpx;
+  margin-top: 20rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+  width: 100%;
+  backdrop-filter: blur(10rpx);
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.reset-btn:active {
+  background: rgba(255, 255, 255, 1);
+  transform: translateY(2rpx);
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.reset-btn::after {
+  border: none;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 模态弹窗 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.modal-content {
+  background-color: white;
+  border-radius: 20rpx;
+  width: 600rpx;
+  max-width: 90vw;
+  padding: 40rpx;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.3);
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.modal-message {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 40rpx;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.modal-btn {
+  flex: 1;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.modal-btn.cancel {
+  background-color: #f0f0f0;
+  color: #666;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.modal-btn.cancel:active {
+  background-color: #e0e0e0;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.modal-btn.confirm {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.modal-btn.confirm:active {
+  transform: translateY(2rpx);
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 动画效果 */
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.9) translateY(20rpx); }
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+  to { opacity: 1; transform: scale(1) translateY(0); }
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+  to { opacity: 1; transform: translateY(0); }
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.form-section {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 响应式调整 */
+@media screen and (max-width: 750rpx) {
+  .assessment-container {
+    padding: 20rpx;
+  }
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+  
+  .form-section {
+    padding: 24rpx;
+  }
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+  
+  .section-title {
+    font-size: 30rpx;
+  }
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+  
+  .section-subtitle {
+    font-size: 24rpx;
+  }
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+  
+  .form-label {
+    font-size: 28rpx;
+  }
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+  
+  .text-input {
+    padding: 20rpx 24rpx;
+    font-size: 28rpx;
+  }
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+  
+  .radio-text {
+    font-size: 26rpx;
+  }
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+  
+  .picker-container {
+    padding: 20rpx 24rpx;
+  }
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+  
+  .picker-value,
+  .picker-placeholder {
+    font-size: 26rpx;
+  }
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+  
+  .nav-btn {
+    padding: 18rpx 32rpx;
+    font-size: 26rpx;
+    min-width: 140rpx;
+  }
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+  
+  .submit-btn {
+    font-size: 30rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+  }
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 确保所有元素都能正确显示 */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 修复 disabled 状态的样式 */
+picker[disabled] .picker-container {
+  opacity: 0.6;
+  background-color: #f5f5f5;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 确保按钮的点击状态 */
+button[disabled] {
+  opacity: 0.6;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 占位符样式 */
+.placeholder {
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 意识状态显示 */
+.consciousness-display {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.consciousness-value {
+  flex: 1;
+  padding: 24rpx 30rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  color: #333;
+  border: 2rpx solid #e9ecef;
+}
+
+.consciousness-select-btn {
+  padding: 24rpx 40rpx;
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.consciousness-select-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}

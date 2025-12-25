@@ -1,0 +1,55 @@
+<!-- pages/assessment/status-description/index.wxml -->
+<view class="page-container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="page-title">{{statusInfo.title}}</view>
+    <view class="page-subtitle">{{statusInfo.description}}</view>
+    <view class="page-badge" wx:if="{{statusInfo.assessmentCount}}">{{statusInfo.assessmentCount}}</view>
+  </view>
+
+  <!-- 状态详情 -->
+  <view class="status-detail" wx:if="{{statusType}}">
+    <!-- 评估项目 -->
+    <view class="detail-section">
+      <view class="section-title">评估项目</view>
+      <view class="features-list">
+        <view class="feature-item" wx:for="{{statusInfo.features}}" wx:key="index">
+          <view class="feature-icon">✓</view>
+          <view class="feature-text">{{item}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 治疗重点 -->
+    <view class="detail-section" wx:if="{{statusInfo.treatment}}">
+      <view class="section-title">治疗重点</view>
+      <view class="treatment-content">
+        {{statusInfo.treatment}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 默认状态（未选择具体状态时显示） -->
+  <view class="default-content" wx:if="{{!statusType}}">
+    <view class="empty-state">
+      <view class="empty-icon">ℹ️</view>
+      <view class="empty-text">请从首页选择具体的意识状态类型查看详细信息</view>
+    </view>
+
+    <!-- 状态快速导航 -->
+    <view class="quick-nav">
+      <view class="nav-title">快速查看</view>
+      <view class="nav-buttons">
+        <button class="secondary-btn" bindtap="navigateToStatus" data-type="昏迷/植物状态">昏迷/植物状态</button>
+        <button class="secondary-btn" bindtap="navigateToStatus" data-type="模糊">模糊状态</button>
+        <button class="secondary-btn" bindtap="navigateToStatus" data-type="微意识">微意识状态</button>
+        <button class="secondary-btn" bindtap="navigateToStatus" data-type="清醒">清醒状态</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 返回按钮 -->
+  <view class="action-buttons">
+    <button class="primary-btn" bindtap="goBack">返回首页</button>
+  </view>
+</view>

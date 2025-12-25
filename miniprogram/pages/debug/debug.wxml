@@ -1,0 +1,21 @@
+<!-- debug.wxml -->
+<view class="container">
+  <view class="title">云函数调试页面</view>
+  
+  <view class="section">
+    <button class="btn" type="primary" bindtap="checkCloudEnvironment" loading="{{loading}}">
+      检查云开发环境
+    </button>
+  </view>
+  
+  <view class="section">
+    <button class="btn" type="primary" bindtap="testCloudFunction" loading="{{loading}}">
+      测试云函数调用
+    </button>
+  </view>
+  
+  <view class="section">
+    <view class="result-title">测试结果：</view>
+    <view class="result-content">{{result}}</view>
+  </view>
+</view>

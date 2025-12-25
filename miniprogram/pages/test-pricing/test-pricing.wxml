@@ -1,0 +1,118 @@
+<!-- 增强版定价引擎测试页面 -->
+<view class="container">
+  <!-- 标题区域 -->
+  <view class="header">
+    <text class="title">增强版定价引擎测试</text>
+    <text class="subtitle">版本：V2增强版（20231215）</text>
+  </view>
+
+  <!-- 测试用例选择 -->
+  <view class="test-section">
+    <text class="section-title">测试用例选择</text>
+    
+    <radio-group bindchange="onTestCaseChange">
+      <label class="radio-item" wx:for="{{testCases}}" wx:key="name">
+        <radio value="{{index}}" checked="{{index === currentCaseIndex}}" />
+        <text>{{item.name}}</text>
+      </label>
+    </radio-group>
+  </view>
+
+  <!-- 测试数据展示 -->
+  <view class="test-section">
+    <text class="section-title">测试数据</text>
+    <textarea 
+      value="{{testDataJson}}" 
+      disabled 
+      auto-height 
+      style="width:100%; min-height:200px; font-size: 24rpx;"
+    />
+  </view>
+
+  <!-- 控制按钮 -->
+  <view class="button-group">
+    <button type="primary" bindtap="onRunTest" loading="{{loading}}">
+      {{loading ? '测试中...' : '运行测试'}}
+    </button>
+    <button type="warn" bindtap="onClearLog">清除日志</button>
+    <button type="default" bindtap="onBack">返回</button>
+  </view>
+
+  <!-- 测试结果 -->
+  <view class="test-section">
+    <text class="section-title">测试结果</text>
+    <view class="result-box" wx:if="{{testResult}}">
+      <text class="result-label">测试状态:</text>
+      <text class="result-value {{testStatus.includes('成功') ? 'success' : 'error'}}">{{testStatus}}</text>
+      
+      <text class="result-label">最终价格:</text>
+      <text class="result-value price">¥{{testResult.finalPriceFormatted}}</text>
+      
+      <text class="result-label">MRS分级:</text>
+      <text class="result-value">{{testResult.mrsLevel}}</text>
+      
+      <text class="result-label">FDC系数:</text>
+      <text class="result-value">{{testResult.fdcCoefficient}}</text>
+      
+      <text class="result-label">TDC系数:</text>
+      <text class="result-value">{{testResult.tdcCoefficient}}</text>
+      
+      <text class="result-label">CDC系数:</text>
+      <text class="result-value">{{testResult.cdcCoefficient}}</text>
+      
+      <text class="result-label">价格版本:</text>
+      <text class="result-value">{{testResult.priceVersion}}</text>
+    </view>
+    <view wx:else>
+      <text class="result-text">尚未运行测试，请点击"运行测试"按钮</text>
+    </view>
+  </view>
+
+  <!-- 日志输出 -->
+  <view class="test-section">
+    <text class="section-title">日志输出</text>
+    <scroll-view scroll-y class="log-container">
+      <view wx:for="{{logs}}" wx:key="index" class="log-item {{item.type}}">
+        <text class="log-time">[{{item.time}}]</text>
+        <text class="log-message">{{item.message}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 特性说明 -->
+  <view class="test-section">
+    <text class="section-title">增强版特性</text>
+    
+    <view class="feature-list">
+      <view class="feature-item">
+        <text class="feature-icon">✅</text>
+        <text class="feature-text">支持4种完整意识状态</text>
+      </view>
+      
+      <view class="feature-item">
+        <text class="feature-icon">✅</text>
+        <text class="feature-text">精确的MRS分级逻辑（按Excel公式）</text>
+      </view>
+      
+      <view class="feature-item">
+        <text class="feature-icon">✅</text>
+        <text class="feature-text">V2增强价格表（最高550,000元）</text>
+      </view>
+      
+      <view class="feature-item">
+        <text class="feature-icon">✅</text>
+        <text class="feature-text">14项功能权重精确计算</text>
+      </view>
+      
+      <view class="feature-item">
+        <text class="feature-icon">✅</text>
+        <text class="feature-text">5维度TDC加权计算</text>
+      </view>
+      
+      <view class="feature-item">
+        <text class="feature-icon">✅</text>
+        <text class="feature-text">价格区间保障机制</text>
+      </view>
+    </view>
+  </view>
+</view>

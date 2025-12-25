@@ -1,0 +1,171 @@
+<!--pages/assessment/function/index.wxml-->
+<view class="function-container">
+  <!-- 头部信息 -->
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">
+      <text class="icon">←</text>
+      <text>返回</text>
+    </view>
+    <view class="title">功能评估</view>
+    <view class="consciousness-status">
+      意识状态: {{consciousness}}
+    </view>
+  </view>
+
+  <!-- 进度条 -->
+  <view class="progress-section">
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{(currentItemIndex + 1) / assessmentItems.length * 100}}%"></view>
+    </view>
+    <view class="progress-text">
+      {{currentItemIndex + 1}} / {{assessmentItems.length}}
+    </view>
+  </view>
+
+  <!-- 评估内容 -->
+  <view class="assessment-content" wx:if="{{!isCompleted}}">
+    <!-- 当前评估项 -->
+    <view class="current-item">
+      <view class="item-title">{{assessmentItems[currentItemIndex]}}</view>
+      <view class="item-description">请根据患者实际情况选择评分</view>
+    </view>
+
+    <!-- 评分选项 -->
+    <view class="score-options">
+      <view class="score-option" 
+            bindtap="selectScore" 
+            data-item="{{assessmentItems[currentItemIndex]}}" 
+            data-score="0">
+        <view class="score-circle">0</view>
+        <view class="score-text">完全不能</view>
+      </view>
+      
+      <view class="score-option" 
+            bindtap="selectScore" 
+            data-item="{{assessmentItems[currentItemIndex]}}" 
+            data-score="1">
+        <view class="score-circle">1</view>
+        <view class="score-text">严重困难</view>
+      </view>
+      
+      <view class="score-option" 
+            bindtap="selectScore" 
+            data-item="{{assessmentItems[currentItemIndex]}}" 
+            data-score="2">
+        <view class="score-circle">2</view>
+        <view class="score-text">中度困难</view>
+      </view>
+      
+      <view class="score-option" 
+            bindtap="selectScore" 
+            data-item="{{assessmentItems[currentItemIndex]}}" 
+            data-score="3">
+        <view class="score-circle">3</view>
+        <view class="score-text">轻度困难</view>
+      </view>
+      
+      <view class="score-option" 
+            bindtap="selectScore" 
+            data-item="{{assessmentItems[currentItemIndex]}}" 
+            data-score="4">
+        <view class="score-circle">4</view>
+        <view class="score-text">基本正常</view>
+      </view>
+    </view>
+
+    <!-- 导航按钮 -->
+    <view class="navigation-buttons">
+      <button class="nav-btn prev-btn" 
+              bindtap="goToPrevItem" 
+              disabled="{{currentItemIndex === 0}}">
+        上一项
+      </button>
+      
+      <button class="nav-btn skip-btn" 
+              bindtap="goToNextItem">
+        跳过
+      </button>
+    </view>
+  </view>
+
+  <!-- 评估完成页面 -->
+  <view class="completion-content" wx:if="{{isCompleted}}">
+    <view class="completion-icon">✅</view>
+    <view class="completion-title">评估完成</view>
+    <view class="completion-subtitle">功能状态维度系数(FDC)</view>
+    
+    <view class="fdc-result">
+      <view class="fdc-value">{{fdcCoefficient.toFixed(3)}}</view>
+      <view class="fdc-description">
+        {{fdcCoefficient < 1.0 ? '功能状态较差' : 
+          fdcCoefficient < 1.5 ? '功能状态中等' : '功能状态良好'}}
+      </view>
+    </view>
+
+    <!-- 价格显示区域 -->
+    <view class="price-section" wx:if="{{priceResult}}">
+      <view class="price-title">康复费用评估</view>
+      <view class="price-content">
+        <view class="price-main">
+          <view class="price-label">基础费用</view>
+          <view class="price-value">¥{{priceResult.basePrice}}</view>
+        </view>
+        <view class="price-final">
+          <view class="price-label">最终费用</view>
+          <view class="price-value final">¥{{priceResult.finalPrice}}</view>
+        </view>
+      </view>
+      <view class="mrs-level">
+        MRS分级: {{priceResult.mrsLevel}}
+      </view>
+    </view>
+
+    <!-- 评估统计 -->
+    <view class="assessment-stats">
+      <view class="stat-item">
+        <view class="stat-number">{{assessmentItems.length}}</view>
+        <view class="stat-label">评估项目</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-number">{{Object.keys(scores).length}}</view>
+        <view class="stat-label">已完成评分</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-number">{{consciousness}}</view>
+        <view class="stat-label">意识状态</view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="completion-actions">
+      <button class="action-btn primary-btn" bindtap="completeAssessment">
+        完成评估
+      </button>
+      
+      <button class="action-btn secondary-btn" bindtap="viewDetails">
+        查看详情
+      </button>
+      
+      <button class="action-btn outline-btn" bindtap="reassess">
+        重新评估
+      </button>
+    </view>
+  </view>
+
+  <!-- 快速导航 -->
+  <view class="quick-nav" wx:if="{{!isCompleted}}">
+    <view class="nav-title">快速导航</view>
+    <view class="nav-items">
+      <view class="nav-item {{index === currentItemIndex ? 'active' : ''}}" 
+            wx:for="{{assessmentItems}}" 
+            wx:key="*this"
+            bindtap="goToItem"
+            data-index="{{index}}">
+        <view class="nav-number">{{index + 1}}</view>
+        <view class="nav-status">
+          {{scores[item] ? '✓' : '○'}}
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+{
+  "permissions": [
+    {
+      "actions": ["*"],
+      "resources": ["*"]
+    }
+  ],
+  "runtime": "Nodejs16.13"
+}
